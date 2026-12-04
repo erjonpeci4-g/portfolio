@@ -113,9 +113,9 @@ a{color:inherit;text-underline-offset:3px}
 
 .shop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px;margin:16px 0 32px}
 .shop button{display:flex;flex-direction:column;padding:0;border:0;background:none;color:#111;font:500 15px/1.3 var(--text),sans-serif;text-align:left;cursor:pointer}
-.shop svg{display:block;width:100%;margin-bottom:6px;padding:22%;fill:none;stroke:#111;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.shop button:hover svg{stroke-width:2.75}
-.shop button[aria-pressed=true] svg{box-shadow:inset 0 0 0 4px #111}
+.shop img{display:block;width:100%;height:auto;margin-bottom:6px}
+.shop button:hover img{outline:2px solid #111;outline-offset:2px}
+.shop button[aria-pressed=true] img{outline:4px solid #111;outline-offset:0}
 .bars{position:relative;z-index:0}
 .bars button{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;height:56px;margin-top:4px;padding:0 16px;border:0;background:none;color:#111;font:500 17px/1.3 var(--text),sans-serif;cursor:pointer}
 .bars button:hover{text-decoration:underline;text-underline-offset:4px}

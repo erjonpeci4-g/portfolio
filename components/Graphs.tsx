@@ -157,22 +157,20 @@ export function Credit() {
   );
 }
 
-const cup = 'M8 18h26v10a11 11 0 0 1-11 11h-4A11 11 0 0 1 8 28zM34 21h3a5 5 0 0 1 0 10h-4M6 43h30';
-const clock = 'M24 14a14 14 0 1 0 0 28 14 14 0 0 0 0-28zM24 20v8l5 4M10 15l5-5M38 15l-5-5M15 40l-3 4M33 40l3 4';
-// The order matches the bits in orders.json.
-const shop: [string, string, string][] = [
-  ['Pink teacup', '#f4a9bd', cup],
-  ['Green teacup', '#8fc79a', cup],
-  ['Roses teacup', '#f0c6b0', cup],
-  ['Cake stand', '#f3d27a', 'M8 14h32l-4 6H12zM24 20v10M4 30h40l-5 6H9zM24 36v7M16 43h16'],
-  ['Red alarm clock', '#e8796b', clock],
-  ['Green alarm clock', '#a5cf8f', clock],
-  ['Party cups', '#f2958a', 'M12 10h24l-4 32H16zM13.5 20h21M15 32h18'],
-  ['Party plates', '#f5b5a0', 'M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32zM24 15a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
-  ['Party napkins', '#f6c2b8', 'M8 12h32v28H8zM8 12l32 28M16 12v28'],
-  ['Space lunch box', '#a9b4e0', 'M6 18h36v22H6zM6 26h36M18 18v-5h12v5M21 26v4h6v-4'],
-  ['Doll lunch box', '#f2b3d1', 'M6 18h36v22H6zM6 26h36M18 18v-5h12v5M21 26v4h6v-4'],
-  ['Red shopping bag', '#e8695a', 'M9 17h30l3 26H6zM17 22v-7a7 7 0 0 1 14 0v7'],
+// The order matches the bits in orders.json. Each item has a photo in public/shop.
+const shop: [string, string][] = [
+  ['Pink teacup', '#f4a9bd'],
+  ['Green teacup', '#8fc79a'],
+  ['Roses teacup', '#f0c6b0'],
+  ['Cake stand', '#f3d27a'],
+  ['Red alarm clock', '#e8796b'],
+  ['Green alarm clock', '#a5cf8f'],
+  ['Party cups', '#f2958a'],
+  ['Party plates', '#f5b5a0'],
+  ['Party napkins', '#f6a98a'],
+  ['Black umbrella', '#b4bac4'],
+  ['Red umbrella', '#ec8a7e'],
+  ['Red shopping bag', '#e8796b'],
 ];
 const and = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
 
@@ -202,9 +200,9 @@ export function Retail() {
     <div className="graph">
       <p className="ask">Put things in your basket</p>
       <div className="shop">
-        {shop.map(([name, ink, d], i) => (
+        {shop.map(([name], i) => (
           <button key={name} type="button" aria-pressed={basket.includes(i)} onClick={() => tap(i)}>
-            <svg viewBox="0 0 48 48" style={{ background: ink }} aria-hidden="true"><path d={d} /></svg>{name}
+            <img src={`/shop/${name.toLowerCase().replaceAll(' ', '-')}.webp`} alt="" width={400} height={400} loading="lazy" />{name}
           </button>
         ))}
       </div>
