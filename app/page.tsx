@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import Preview from '@/components/Preview';
 
-type Item = { logo: string; title: string; place: string; when: string; text?: React.ReactNode };
+type Item = { logo: string; title: string; place: string; link?: string; when: string; text?: string };
 
 const jobs: Item[] = [
-  { logo: 'borek.jpg', title: 'AI Developer', place: 'Borek Solutions Group', when: 'May 2025 to now', text: 'I build AI Suite, a live platform where a voice agent interviews employees and finds the work worth automating.' },
-  { logo: 'krio.png', title: 'Founder', place: 'Krio', when: 'Oct 2026 to now', text: <>A freelance studio for custom software and AI. <a href="https://www.krio.studio/" target="_blank" rel="noopener">krio.studio</a></> },
-  { logo: 'spinp.jpg', title: 'Software Engineer', place: 'SPINP', when: 'Sep 2024 to Feb 2025' },
-  { logo: 'devolli.jpg', title: 'Information Technology Analyst', place: 'Devolli Corporation', when: 'Apr to Sep 2024' },
+  { logo: 'borek.jpg', title: 'AI Developer', place: 'Borek Solutions Group', link: 'https://boreksolutions.de/', when: 'May 2025 to now', text: 'I build AI Suite, a live platform where a voice agent interviews employees and finds the work worth automating.' },
+  { logo: 'krio.png', title: 'Founder', place: 'Krio', link: 'https://www.krio.studio/', when: 'Oct 2026 to now', text: 'A freelance studio for custom software and AI.' },
+  { logo: 'spinp.jpg', title: 'Software Engineer', place: 'SPINP', link: 'https://spinp.tech/', when: 'Sep 2024 to Feb 2025' },
+  { logo: 'devolli.jpg', title: 'Information Technology Analyst', place: 'Devolli Corporation', link: 'https://devolligroup.com/', when: 'Apr to Sep 2024' },
 ];
 const schools: Item[] = [
-  { logo: 'york.jpg', title: 'MSc, AI & Data Science', place: 'University of York', when: 'Oct 2025 to Oct 2026' },
-  { logo: 'ubt.jpg', title: 'Bachelor’s, Information Systems', place: 'UBT', when: 'Oct 2021 to Sep 2024' },
+  { logo: 'york.jpg', title: 'MSc, AI & Data Science', place: 'University of York', link: 'https://www.york.ac.uk/', when: 'Oct 2025 to Oct 2026' },
+  { logo: 'ubt.jpg', title: 'Bachelor’s, Information Systems', place: 'UBT', link: 'https://www.ubt-uni.net/', when: 'Oct 2021 to Sep 2024' },
 ];
 
 const List = ({ items }: { items: Item[] }) => (
@@ -19,7 +19,7 @@ const List = ({ items }: { items: Item[] }) => (
     {items.map((i) => (
       <li key={i.place}>
         <img src={`/logos/${i.logo}`} alt="" width={48} height={48} />
-        <div><h3>{i.title}</h3><p>{i.place}</p>{i.text && <p className="more">{i.text}</p>}</div>
+        <div><h3>{i.title}</h3><p>{i.link ? <a href={i.link} target="_blank" rel="noopener">{i.place}</a> : i.place}</p>{i.text && <p className="more">{i.text}</p>}</div>
         <span>{i.when}</span>
       </li>
     ))}
