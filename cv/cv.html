@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Erjon Peci, CV</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400;src:url(InterTight-400.ttf)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(InterTight-600.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:210mm;padding:15mm 17mm 0;color:#111;font:400 9.4pt/1.42 'Inter Tight',sans-serif;font-variant-ligatures:none}
+a{color:inherit;text-decoration:none}
+h1{font-size:30pt;line-height:1.05;font-weight:600;letter-spacing:-.025em}
+h2{margin:17pt 0 6pt;font-size:13.5pt;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+h3,b,dt{font-size:inherit;font-weight:600}
+.soft,time{color:#62656b}
+.role{margin:4pt 0 2pt;color:#c2410c;font-size:11pt;font-weight:600}
+.contact a{color:#2463eb}
+.contact svg{width:9.5pt;height:9.5pt;margin-right:3.5pt;vertical-align:-1.4pt}
+.contact span+span{margin-left:14pt}
+.intro{margin-top:10pt;font-size:10.5pt}
+dl{display:grid;grid-template-columns:33mm 1fr;row-gap:2.2pt}
+.row{display:flex;justify-content:space-between;gap:10mm}
+.row+.row,p+.row{margin-top:6pt}
+h3 span{margin-left:5pt;font-weight:400;color:#62656b}
+li{list-style:none}
+li+li{margin-top:5pt}
+</style>
+<h1>Erjon Peci</h1>
+<p class="role">AI Developer, MSc in AI &amp; Data Science, University of York</p>
+<p class="contact soft"><span>Pristina, Kosovo</span> <span><a href="mailto:erjonpeci4@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#2463eb" stroke-width="2.2" stroke-linejoin="round"><path d="M2 4.5h20v15H2zM2 6l10 8 10-8"/></svg>erjonpeci4@gmail.com</a></span> <!--phone--><span><a href="https://www.linkedin.com/in/erjon-peci-001248229/"><svg viewBox="0 0 24 24" fill="#2463eb"><path fill-rule="evenodd" d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zM3.6 9v11.4h3.5V9zM5.35 3.3a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1zM9.3 9v11.4h3.55v-5.65c0-1.5.3-2.95 2.15-2.95 1.8 0 1.85 1.7 1.85 3.05v5.55h3.55v-6.25c0-3.1-.65-5.45-4.25-5.45-1.75 0-2.9.95-3.4 1.85h-.05V9z"/></svg>linkedin.com/in/erjon-peci-001248229</a></span></p>
+<p class="intro">I'm an AI Developer, I hold an MSc in AI and Data Science from the University of York, and I love turning ideas into real tools that people actually use.</p>
+
+<h2>Experience</h2>
+<div class="row"><h3>AI Developer <span>Borek Solutions Group, Full-time, Hybrid, Pristina</span></h3><time>May 2025 to Present</time></div>
+<p>Built core parts of AI Suite, a live platform where an AI voice agent interviews client employees and turns their answers into automation assessments and solution documents.</p>
+<div class="row"><h3>Software Engineer Intern <span>SPINP, Full-time, On-site, Pristina</span></h3><time>Sep 2024 to Feb 2025</time></div>
+<p>Built and maintained backend logic and data-handling features using C# and SQL.</p>
+
+<h2>Projects</h2>
+<ul>
+<li><b>Scene Classifier (Computer Vision):</b> 94.14% macro F1 on 6 classes and 14K images. Compared EfficientNet-B2/B3/B4 and selected B2 (8.4M params), with two-phase transfer learning, MixUp/CutMix, class-weighted loss, dropout, weight decay, label smoothing, early stopping and 8× test-time augmentation.</li>
+<li><b>Credit Card Default Prediction (Deep Learning):</b> Custom residual feedforward network, cut from 1.5M to 28,997 params while raising macro F1 from 0.67 to 0.71. 9 engineered features, weighted cross entropy, AdamW and cosine annealing to handle a 22% default rate without synthetic oversampling.</li>
+<li><b>Retail Big Data Pipeline (PySpark):</b> Ingestion and cleaning of the UCI Online Retail II dataset, RFM customer segmentation, FP-Growth market basket analysis and an ALS collaborative filtering recommender.</li>
+<li><b>MSc Dissertation, Energy Consumption Clustering:</b> K-means, DBSCAN, Hierarchical Agglomerative Clustering (Ward) and K-Shape on 5,526 London Smart Meter households, validated against ACORN labels using ARI and NMI.</li>
+</ul>
+
+<h2>Technical skills</h2>
+<dl>
+<dt>Languages</dt><dd>Python, TypeScript, JavaScript, C#, SQL</dd>
+<dt>Machine Learning</dt><dd>Deep Learning, Computer Vision, NLP, Transfer Learning, Feature Engineering</dd>
+<dt>LLMs &amp; Agents</dt><dd>OpenAI API, OpenAI Realtime API, Claude API, AI Agents, Prompt Engineering</dd>
+<dt>Data Science</dt><dd>Pandas, PySpark, Jupyter, Statistical Modeling, Logistic Regression, Random Forest, Data Mining</dd>
+<dt>Backend &amp; Web</dt><dd>FastAPI, Next.js 15, SQLAlchemy, Pydantic, REST APIs, WebRTC</dd>
+<dt>Databases &amp; BI</dt><dd>PostgreSQL, SQL Server Management Studio, Tableau, Power BI</dd>
+<dt>DevOps</dt><dd>Git, GitFlow, Docker, GitHub Actions, CI/CD, Azure, Heroku, Datadog, pytest, ruff</dd>
+<dt>Security</dt><dd>Multi-Tenant Architecture, RBAC, Row-Level Security, MFA, OTP</dd>
+<dt>AI Coding Tools</dt><dd>Claude Code, Cursor, OpenAI Codex</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="row"><h3>MSc, AI &amp; Data Science <span>University of York</span></h3><time>Oct 2025 to Oct 2026</time></div>
+<div class="row"><h3>Bachelor's Degree, Information Systems <span>UBT, University for Business and Technology</span></h3><time>Oct 2021 to Sep 2024</time></div>
+
+<h2>Certifications</h2>
+<div class="row"><h3>Data Science <span>Jungle Kosova, EXIN-accredited</span></h3><time>Jan to Jul 2025</time></div>
+<div class="row"><h3>Python Programming <span>Rochester Institute of Technology</span></h3><time>Jan to Mar 2024</time></div>
+</html>

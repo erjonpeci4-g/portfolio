@@ -1,29 +1,55 @@
 'use client';
 import { useState } from 'react';
-import { Credit, Energy, Retail, Scenes } from './Graphs';
+import { Credit, Retail, Scenes } from './Graphs';
+import Preview from './Preview';
 
+const Dissertation = () => (
+  <div className="graph">
+    <video controls preload="none" playsInline poster="/dissertation.jpg" src="/dissertation.mp4" width={1920} height={1080} aria-label="Video of me presenting my dissertation" />
+    <div className="pdf">
+      <Preview label={<><svg viewBox="0 0 40 48" aria-hidden="true"><path fill="#d92d20" d="M4 0h22l14 14v30a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" /><path fill="#f7a8a1" d="M26 0l14 14H30a4 4 0 0 1-4-4z" /><text x="20" y="36" fill="#fff" fontSize="14" fontWeight="700" textAnchor="middle">PDF</text></svg><span><b>Read my dissertation</b> 80 pages</span></>} title="MSc dissertation" file="/Erjon-Peci-Dissertation.pdf" pages={80} folder="dissertation" size={[1200, 1697]} />
+    </div>
+  </div>
+);
+
+const Krio = () => (
+  <div className="graph">
+    <div className="site">
+      <Preview label={<><img src="/logos/krio.svg" alt="Krio" width={260} height={112} />See the website</>} title="krio.studio" file="https://www.krio.studio/" />
+    </div>
+  </div>
+);
+
+// Each project sits under its type. A new type gets its own heading.
 const projects = [
-  { name: 'Scene classifier', kind: 'Photos', about: 'I trained a model to tell where a photo was taken, in a team of three. Glaciers and mountains were the hard part.', how: 'I used 14,000 photos from the Intel image dataset and retrained EfficientNet-B2, a network that had already learned from over a million photos. The code is a Python notebook using PyTorch.', Graph: Scenes },
-  { name: 'Credit default model', kind: 'Banking', about: 'I built a model that predicts who will miss a card payment, in a team of three. The final network is 50 times smaller than the first.', how: 'The data covers 30,000 card customers in Taiwan, from the UCI repository. The model is a small residual neural network, written in Python with PyTorch.', Graph: Credit },
-  { name: 'Retail recommender', kind: 'Shopping', about: 'I went through a million rows of shop sales to find out what people buy together.', how: 'The data is Online Retail II from UCI, real orders from a UK online shop. I used the FP-Growth algorithm and wrote the code in Python with PySpark.', Graph: Retail },
-  { name: 'Home energy patterns', kind: 'MSc dissertation', about: 'I grouped 5,526 London homes by the time of day they use electricity.', how: 'The data is the public London Smart Meters dataset. I compared four algorithms and went with K-means. The code is in Python, with one script for each step.', Graph: Energy },
+  { type: 'Deep learning', name: 'Scene classifier', kind: 'Show it a photo', about: 'I trained a model to tell where a photo was taken, in a team of three. Glaciers and mountains were the hard part.', how: 'I used 14,000 photos from the Intel image dataset and retrained EfficientNet-B2, a network that had already learned from over a million photos. The code is a Python notebook using PyTorch.', Graph: Scenes },
+  { type: 'Deep learning', name: 'Credit default model', kind: 'Will they pay?', about: 'I built a model that predicts who will miss a card payment, in a team of three. The final network is 50 times smaller than the first.', how: 'The data covers 30,000 card customers in Taiwan, from the UCI repository. The model is a small residual neural network, written in Python with PyTorch.', Graph: Credit },
+  { type: 'Big data', name: 'Retail recommender', kind: 'Fill a basket', about: 'I went through a million rows of shop sales to find out what people buy together.', how: 'The data is Online Retail II from UCI, real orders from a UK online shop. I used the FP-Growth algorithm and wrote the code in Python with PySpark.', Graph: Retail },
+  { type: 'MSc dissertation', name: 'Home energy patterns', kind: 'Watch me explain it', about: 'I grouped 5,526 London homes by the time of day they use electricity.', how: 'The data is the public London Smart Meters dataset. I compared four algorithms and went with K-means. The code is in Python, with one script for each step.', Graph: Dissertation },
+  { type: 'Websites', name: 'Krio', kind: 'Visit the site', about: 'I made the website for Krio, my freelance studio.', how: 'I wrote it in TypeScript with Next.js and Tailwind. It runs on Vercel.', Graph: Krio },
 ];
+const types = [...new Set(projects.map((p) => p.type))];
 
 export default function Projects() {
   const [open, setOpen] = useState(-1);
   return (
-    <div>
-      {projects.map(({ name, kind, about, how, Graph }, i) => (
-        <section key={name} className={`item${open === i ? ' open' : ''}`}>
-          <h2>
-            <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
-              {name}<span>{kind}</span>
-              <svg className="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
-            </button>
-          </h2>
-          <div className="roll" id={`p${i}`}><div><p className="about">{about}</p><p className="how">{how}</p><Graph /></div></div>
-        </section>
+    <>
+      {types.map((type) => (
+        <div key={type} className="type">
+          <h2>{type}</h2>
+          {projects.map(({ name, kind, about, how, Graph, ...p }, i) => p.type === type && (
+            <section key={name} className={`item${open === i ? ' open' : ''}`}>
+              <h3>
+                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => { document.querySelector('video')?.pause(); setOpen(open === i ? -1 : i); }}>
+                  {name}<span>{kind}</span>
+                  <svg className="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+                </button>
+              </h3>
+              <div className="roll" id={`p${i}`}><div><p className="about">{about}</p><p className="how">{how}</p><Graph /></div></div>
+            </section>
+          ))}
+        </div>
       ))}
-    </div>
+    </>
   );
 }

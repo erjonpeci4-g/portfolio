@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import Preview from '@/components/Preview';
 
 type Item = { logo: string; title: string; place: string; when: string; text?: React.ReactNode };
 
 const jobs: Item[] = [
   { logo: 'borek.jpg', title: 'AI Developer', place: 'Borek Solutions Group', when: 'May 2025 to now', text: 'I build AI Suite, a live platform where a voice agent interviews employees and finds the work worth automating.' },
-  { logo: 'krio.png', title: 'Founder', place: 'Krio', when: 'Now', text: <>A freelance studio for custom software and AI. <a href="https://www.krio.studio/" target="_blank" rel="noopener">krio.studio</a></> },
+  { logo: 'krio.png', title: 'Founder', place: 'Krio', when: 'Oct 2026 to now', text: <>A freelance studio for custom software and AI. <a href="https://www.krio.studio/" target="_blank" rel="noopener">krio.studio</a></> },
   { logo: 'spinp.jpg', title: 'Software Engineer', place: 'SPINP', when: 'Sep 2024 to Feb 2025' },
   { logo: 'devolli.jpg', title: 'Information Technology Analyst', place: 'Devolli Corporation', when: 'Apr to Sep 2024' },
 ];
@@ -31,13 +32,13 @@ export default function Page() {
       <header>
         <img src="/erjon.jpg" alt="Erjon Peci" width={104} height={104} />
         <h1>Erjon Peci</h1>
-        <p className="role">AI Developer in Pristina, Kosovo</p>
-        <p>I build voice agents, LLM products and machine learning models. I work with Python, TypeScript, FastAPI, Next.js, PostgreSQL and Azure.</p>
-        <p className="links">
-          <a href="https://www.linkedin.com/in/erjon-peci-001248229/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="/Erjon-Peci-CV.pdf" target="_blank">CV</a>
+        <p className="role">AI Developer, MSc in AI &amp; Data Science</p>
+        <p>I build AI Agents, LLM products, and machine learning models.</p>
+        <div className="links">
           <Link href="/projects">Projects</Link>
-        </p>
+          <Preview label={<><svg viewBox="0 0 20 24" aria-hidden="true"><path fill="#d92d20" d="M2 0h11l7 7v15a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" /><path fill="#f7a8a1" d="M13 0l7 7h-5a2 2 0 0 1-2-2z" /></svg>CV</>} title="Erjon Peci, CV" file="/Erjon-Peci-CV.pdf" pages={1} folder="cv" size={[1600, 2263]} />
+          <a href="https://www.linkedin.com/in/erjon-peci-001248229/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" fillRule="evenodd" d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zM3.6 9v11.4h3.5V9zM5.35 3.3a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1zM9.3 9v11.4h3.55v-5.65c0-1.5.3-2.95 2.15-2.95 1.8 0 1.85 1.7 1.85 3.05v5.55h3.55v-6.25c0-3.1-.65-5.45-4.25-5.45-1.75 0-2.9.95-3.4 1.85h-.05V9z" /></svg>LinkedIn</a>
+        </div>
       </header>
       <section><h2>Experience</h2><List items={jobs} /></section>
       <section><h2>Education</h2><List items={schools} /></section>
