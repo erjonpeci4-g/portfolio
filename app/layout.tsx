@@ -6,8 +6,8 @@ import './globals.css';
 const text = Inter_Tight({ subsets: ['latin'], variable: '--text' });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const title = 'Erjon Peci, AI Developer';
-const description = 'AI Developer with an MSc in AI & Data Science from the University of York.';
+const title = 'Erjon Peci, AI Engineer';
+const description = 'AI Engineer with an MSc in AI & Data Science from the University of York.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : 'http://localhost:4310'),

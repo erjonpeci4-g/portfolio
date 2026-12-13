@@ -4,7 +4,7 @@ import Preview from '@/components/Preview';
 type Item = { logo: string; title: string; place: string; link?: string; when: string; text?: string };
 
 const jobs: Item[] = [
-  { logo: 'borek.jpg', title: 'AI Developer', place: 'Borek Solutions Group', link: 'https://boreksolutions.de/', when: 'May 2025 to now', text: 'I build AI Suite, a live platform where a voice agent interviews employees and finds the work worth automating.' },
+  { logo: 'borek.jpg', title: 'AI Engineer', place: 'Borek Solutions Group', link: 'https://boreksolutions.de/', when: 'May 2025 to now', text: 'I build AI Suite, a live platform where a voice agent interviews employees and finds the work worth automating. I built its OpenAI Realtime voice link, tool calling and structured outputs.' },
   { logo: 'krio.png', title: 'Founder', place: 'Krio', link: 'https://www.krio.studio/', when: 'Oct 2026 to now', text: 'A freelance studio for custom software and AI.' },
   { logo: 'spinp.jpg', title: 'Software Engineer', place: 'SPINP', link: 'https://spinp.tech/', when: 'Sep 2024 to Feb 2025' },
   { logo: 'devolli.jpg', title: 'Information Technology Analyst', place: 'Devolli Corporation', link: 'https://devolligroup.com/', when: 'Apr to Sep 2024' },
@@ -32,7 +32,7 @@ export default function Page() {
       <header>
         <img src="/erjon.jpg" alt="Erjon Peci" width={104} height={104} />
         <h1>Erjon Peci</h1>
-        <p className="role">AI Developer, MSc in AI &amp; Data Science</p>
+        <p className="role">AI Engineer, MSc in AI &amp; Data Science</p>
         <p>I build AI Agents, LLM products, and machine learning models.</p>
         <div className="links">
           <Link href="/projects">Projects</Link>
