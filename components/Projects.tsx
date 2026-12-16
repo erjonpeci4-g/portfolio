@@ -1,7 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Credit, Retail, Scenes } from './Graphs';
 import Preview from './Preview';
+import Tenders from './Tenders';
+import Tickets from './Tickets';
 
 const Dissertation = () => (
   <div className="graph">
@@ -20,8 +22,10 @@ const Krio = () => (
   </div>
 );
 
-// Each project sits under its type. A new type gets its own heading.
-const projects = [
+// Each project sits under its type. A new type gets its own heading. One with an icon says what it does in its row.
+const projects: { type: string; icon?: React.ReactNode; name: string; kind: string; about?: string; how?: string; Graph: () => React.ReactNode }[] = [
+  { type: 'AI engineering', icon: <img src="/logos/kosovo.svg" alt="" width={658} height={729} />, name: 'Kosovo Tenders', kind: 'An AI assistant that finds public tenders for your company and answers questions about them.', Graph: Tenders },
+  { type: 'AI engineering', icon: <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7h38v27H22l-10 8v-8H5z" /><path d="M14 20l6 6 13-12" /></svg>, name: 'Meeting to tickets', kind: 'An AI agent that turns a meeting into tickets. A person approves each one.', Graph: Tickets },
   { type: 'Deep learning', name: 'Scene classifier', kind: 'Show it a photo', about: 'I trained a model to tell where a photo was taken, in a team of three. Glaciers and mountains were the hard part.', how: 'I used 14,000 photos from the Intel image dataset and retrained EfficientNet-B2, a network that had already learned from over a million photos. The code is a Python notebook using PyTorch.', Graph: Scenes },
   { type: 'Deep learning', name: 'Credit default model', kind: 'Will they pay?', about: 'I built a model that predicts who will miss a card payment, in a team of three. The final network is 50 times smaller than the first.', how: 'The data covers 30,000 card customers in Taiwan, from the UCI repository. The model is a small residual neural network, written in Python with PyTorch.', Graph: Credit },
   { type: 'Big data', name: 'Retail recommender', kind: 'Fill a basket', about: 'I went through a million rows of shop sales to find out what people buy together.', how: 'The data is Online Retail II from UCI, real orders from a UK online shop. I used the FP-Growth algorithm and wrote the code in Python with PySpark.', Graph: Retail },
@@ -30,22 +34,36 @@ const projects = [
 ];
 const types = [...new Set(projects.map((p) => p.type))];
 
+const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
+
 export default function Projects() {
   const [open, setOpen] = useState(-1);
+  // A link such as /projects#kosovo-tenders opens that project.
+  useEffect(() => {
+    const show = () => {
+      const i = projects.findIndex((p) => `#${slug(p.name)}` === location.hash);
+      if (i < 0) return;
+      setOpen(i);
+      document.getElementById(slug(projects[i].name))?.scrollIntoView();
+    };
+    show();
+    addEventListener('hashchange', show);
+    return () => removeEventListener('hashchange', show);
+  }, []);
   return (
     <>
       {types.map((type) => (
         <div key={type} className="type">
           <h2>{type}</h2>
-          {projects.map(({ name, kind, about, how, Graph, ...p }, i) => p.type === type && (
-            <section key={name} className={`item${open === i ? ' open' : ''}`}>
+          {projects.map(({ name, kind, about, how, icon, Graph, ...p }, i) => p.type === type && (
+            <section key={name} id={slug(name)} className={`item${icon ? ' lead' : ''}${open === i ? ' open' : ''}`}>
               <h3>
-                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => { document.querySelector('video')?.pause(); setOpen(open === i ? -1 : i); }}>
-                  {name}<span>{kind}</span>
+                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => { document.querySelector('video')?.pause(); setOpen(open === i ? -1 : i); history.replaceState(null, '', open === i ? location.pathname : `#${slug(name)}`); }}>
+                  {icon}<b>{name}</b><span>{kind}</span>
                   <svg className="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
                 </button>
               </h3>
-              <div className="roll" id={`p${i}`}><div><p className="about">{about}</p><p className="how">{how}</p><Graph /></div></div>
+              <div className="roll" id={`p${i}`}><div>{about && <p className="about">{about}</p>}{how && <p className="how">{how}</p>}<Graph /></div></div>
             </section>
           ))}
         </div>
