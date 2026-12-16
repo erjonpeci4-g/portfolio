@@ -7,10 +7,10 @@
 @font-face{font-family:'Inter Tight';font-weight:600;src:url(InterTight-600.ttf)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:210mm;padding:15mm 17mm 0;color:#111;font:400 9.4pt/1.42 'Inter Tight',sans-serif;font-variant-ligatures:none}
+body{width:210mm;padding:12mm 17mm 0;color:#111;font:400 9.2pt/1.35 'Inter Tight',sans-serif;font-variant-ligatures:none}
 a{color:inherit;text-decoration:none}
 h1{font-size:30pt;line-height:1.05;font-weight:600;letter-spacing:-.025em}
-h2{margin:17pt 0 6pt;font-size:13.5pt;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+h2{margin:13pt 0 4pt;font-size:13.5pt;line-height:1.2;font-weight:600;letter-spacing:-.015em}
 h3,b,dt{font-size:inherit;font-weight:600}
 .soft,time{color:#62656b}
 .role{margin:4pt 0 2pt;color:#c2410c;font-size:11pt;font-weight:600}
@@ -18,12 +18,14 @@ h3,b,dt{font-size:inherit;font-weight:600}
 .contact svg{width:9.5pt;height:9.5pt;margin-right:3.5pt;vertical-align:-1.4pt}
 .contact span+span{margin-left:14pt}
 .intro{margin-top:10pt;font-size:10.5pt}
-dl{display:grid;grid-template-columns:33mm 1fr;row-gap:2.2pt}
+dl{display:grid;grid-template-columns:33mm 1fr;row-gap:1.6pt}
 .row{display:flex;justify-content:space-between;gap:10mm}
-.row+.row,p+.row{margin-top:6pt}
+.row+.row{margin-top:2.5pt}
+p+.row{margin-top:5pt}
 h3 span{margin-left:5pt;font-weight:400;color:#62656b}
 li{list-style:none}
-li+li{margin-top:5pt}
+li+li{margin-top:4pt}
+li a{color:#2463eb}
 </style>
 <h1>Erjon Peci</h1>
 <p class="role">AI Engineer, MSc in AI &amp; Data Science, University of York</p>
@@ -38,21 +40,23 @@ li+li{margin-top:5pt}
 
 <h2>Projects</h2>
 <ul>
+<li><b><a href="https://erjon.me/kosovo-tenders">Kosovo Tenders</a> (RAG, NLP):</b> AI assistant that finds public tenders for a company and answers questions about them in English and Albanian, citing the page of the official notice. 99% of answers correct on a 100-question test. Includes my own classifier for 25 tender categories, which beat a 4B LLM 66% to 48% on 500 tenders.</li>
+<li><b><a href="https://erjon.me/meeting-to-tickets">Meeting to Tickets</a> (AI Agents):</b> LangGraph agent that turns a meeting into tickets, with its own MCP server. Found 88% of the tasks and recognised 92% of the duplicates in 30 test meetings it had not seen. A person approves every ticket.</li>
 <li><b>Scene Classifier (Computer Vision):</b> 94.14% macro F1 on 6 classes and 14K images. Compared EfficientNet-B2/B3/B4 and selected B2 (8.4M params), with two-phase transfer learning, MixUp/CutMix, class-weighted loss, dropout, weight decay, label smoothing, early stopping and 8× test-time augmentation.</li>
 <li><b>Credit Card Default Prediction (Deep Learning):</b> Custom residual feedforward network, cut from 1.5M to 28,997 params while raising macro F1 from 0.67 to 0.71. 9 engineered features, weighted cross entropy, AdamW and cosine annealing to handle a 22% default rate without synthetic oversampling.</li>
-<li><b>Retail Big Data Pipeline (PySpark):</b> Ingestion and cleaning of the UCI Online Retail II dataset, RFM customer segmentation, FP-Growth market basket analysis and an ALS collaborative filtering recommender.</li>
-<li><b>MSc Dissertation, Energy Consumption Clustering:</b> K-means, DBSCAN, Hierarchical Agglomerative Clustering (Ward) and K-Shape on 5,526 London Smart Meter households, validated against ACORN labels using ARI and NMI.</li>
+<li><b>Retail Big Data Pipeline (PySpark):</b> Customer segmentation, market basket analysis and an ALS recommender on retail data.</li>
+<li><b>MSc Dissertation, Energy Consumption Clustering:</b> K-means, DBSCAN, Hierarchical Agglomerative Clustering (Ward) and K‑Shape on 5,526 London Smart Meter households, validated against ACORN labels using ARI and NMI.</li>
 </ul>
 
 <h2>Technical skills</h2>
 <dl>
 <dt>Languages</dt><dd>Python, TypeScript, JavaScript, C#, SQL</dd>
-<dt>Machine Learning</dt><dd>PyTorch, scikit-learn, Deep Learning, Computer Vision, NLP, Transfer Learning, Feature Engineering</dd>
-<dt>LLMs &amp; Agents</dt><dd>OpenAI API, OpenAI Realtime API, Claude API, AI Agents, Function Calling, Structured Outputs, Prompt Engineering, LLM Evaluation</dd>
+<dt>Machine Learning</dt><dd>PyTorch, scikit-learn, Hugging Face Transformers, Deep Learning, Computer Vision, NLP, Transfer Learning, Feature Engineering</dd>
+<dt>LLMs &amp; Agents</dt><dd>OpenAI API, OpenAI Realtime API, Claude API, AI Agents, Function Calling, Structured Outputs, Prompt Engineering, LLM Evaluation, RAG, Embeddings, Hybrid Search, Reranking, LangGraph, MCP, Guardrails, Langfuse, Ollama</dd>
 <dt>Data Science</dt><dd>Pandas, PySpark, Jupyter, Statistical Modeling, Logistic Regression, Random Forest, Data Mining</dd>
 <dt>Backend &amp; Web</dt><dd>FastAPI, Next.js 15, SQLAlchemy, Pydantic, REST APIs, WebRTC</dd>
 <dt>Databases &amp; BI</dt><dd>PostgreSQL, SQL Server Management Studio, Tableau, Power BI</dd>
-<dt>DevOps</dt><dd>Git, GitFlow, Docker, GitHub Actions, CI/CD, Azure, Heroku, Datadog, pytest, ruff</dd>
+<dt>DevOps &amp; MLOps</dt><dd>Git, GitFlow, Docker, GitHub Actions, CI/CD, MLflow, DVC, Azure, Heroku, Datadog, pytest, ruff</dd>
 <dt>Security</dt><dd>Multi-Tenant Architecture, RBAC, Row-Level Security, MFA, OTP</dd>
 <dt>AI Coding Tools</dt><dd>Claude Code, Cursor, OpenAI Codex</dd>
 </dl>
