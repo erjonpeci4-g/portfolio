@@ -32,7 +32,7 @@ export const Again = ({ done, again }: { done: boolean; again: () => void }) => 
   <button type="button" className="again" disabled={!done} onClick={again}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.5h4.5" /></svg>Play again</button>
 );
 
-export function Figure({ value, unit = '%', text }: { value: number; unit?: string; text: string }) {
+export function Figure({ value, unit = '%', digits = 0, text }: { value: number; unit?: string; digits?: number; text: string }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -42,16 +42,16 @@ export function Figure({ value, unit = '%', text }: { value: number; unit?: stri
     const from = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, now - from) / 1000);
-      setN(Math.round(value * (1 - (1 - t) ** 3)));
+      setN(value * (1 - (1 - t) ** 3));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [seen, value]);
-  return <div ref={ref}><dt>{text}</dt><dd>{n}{unit}</dd></div>;
+  return <div ref={ref}><dt>{text}</dt><dd>{n.toFixed(digits)}{unit}</dd></div>;
 }
 
-export function Run({ file, size, note }: { file: string; size: string; note: string }) {
+export function Run({ file, size, note, needs }: { file: string; size: string; note: string; needs?: React.ReactNode }) {
   const [copied, setCopied] = useState(false);
   const commands = `cd ~/Downloads\npy -m zipfile -e ${file}.zip .\ncd ${file}\npy start.py`;
   return (
@@ -59,7 +59,7 @@ export function Run({ file, size, note }: { file: string; size: string; note: st
       <h4>Run it yourself</h4>
       <div className="fetch">
         <a className="get" href={`/downloads/${file}.zip`} download>Download <span>{size}</span></a>
-        <p>You need <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> and <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, both free. Then run this in PowerShell:</p>
+        <p>{needs ?? <>You need <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> and <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, both free.</>} Then run this in PowerShell:</p>
       </div>
       <div className="code"><pre tabIndex={0}>{commands}</pre><button type="button" onClick={() => navigator.clipboard.writeText(commands).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })}><span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button></div>
       <p className="hint">{note}</p>

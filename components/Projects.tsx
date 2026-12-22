@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Contracts from './Contracts';
 import { Credit, Retail, Scenes } from './Graphs';
 import Preview from './Preview';
 import Tenders from './Tenders';
@@ -26,6 +27,7 @@ const Krio = () => (
 const projects: { type: string; icon?: React.ReactNode; name: string; kind: string; about?: string; how?: string; Graph: () => React.ReactNode }[] = [
   { type: 'AI engineering', icon: <img src="/logos/kosovo.svg" alt="" width={658} height={729} />, name: 'Kosovo Tenders', kind: 'An AI assistant that finds public tenders for your company and answers questions about them.', Graph: Tenders },
   { type: 'AI engineering', icon: <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7h38v27H22l-10 8v-8H5z" /><path d="M14 20l6 6 13-12" /></svg>, name: 'Meeting to tickets', kind: 'An AI agent that turns a meeting into tickets. A person approves each one.', Graph: Tickets },
+  { type: 'AI engineering', icon: <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 4h26v40H7z" /><path d="M13 14h12M13 24h12M13 34h12" /><path fill="#ffcf33" stroke="none" d="M28 9h18l-4 5 4 5H28z" /><path fill="#d93f3f" stroke="none" d="M28 27h18l-4 5 4 5H28z" /></svg>, name: 'Contract Reader', kind: 'An AI model that finds the risky clauses in a contract. Everything stays on your laptop.', Graph: Contracts },
   { type: 'Deep learning', name: 'Scene classifier', kind: 'Show it a photo', about: 'I trained a model to tell where a photo was taken, in a team of three. Glaciers and mountains were the hard part.', how: 'I used 14,000 photos from the Intel image dataset and retrained EfficientNet-B2, a network that had already learned from over a million photos. The code is a Python notebook using PyTorch.', Graph: Scenes },
   { type: 'Deep learning', name: 'Credit default model', kind: 'Will they pay?', about: 'I built a model that predicts who will miss a card payment, in a team of three. The final network is 50 times smaller than the first.', how: 'The data covers 30,000 card customers in Taiwan, from the UCI repository. The model is a small residual neural network, written in Python with PyTorch.', Graph: Credit },
   { type: 'Big data', name: 'Retail recommender', kind: 'Fill a basket', about: 'I went through a million rows of shop sales to find out what people buy together.', how: 'The data is Online Retail II from UCI, real orders from a UK online shop. I used the FP-Growth algorithm and wrote the code in Python with PySpark.', Graph: Retail },

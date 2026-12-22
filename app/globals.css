@@ -223,6 +223,25 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .why button:hover{background:#fff;color:#111}
 .why .yes{border-color:var(--blue);background:var(--blue)}
 .why .yes:hover{background:#1a4fc4;color:#fff}
+/* Contract Reader: the pages turn and a flag sticks out where a clause was found. Yellow is time, red is money, blue is a limit, grey is the law. */
+.binder{border-radius:14px;overflow:hidden;background:#1c3a31}
+.folder{position:relative;width:min(640px,100% - 236px);margin:28px 0 0 36px;aspect-ratio:100/94;perspective:2200px}
+.leaf{position:absolute;inset:0 0 auto;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transform-origin:0 0;transition:transform .8s cubic-bezier(.5,0,.3,1),visibility .8s}
+.leaf.over{transform:rotateY(-105deg);visibility:hidden}
+.leaf img{display:block;width:100%;height:auto}
+.binder .time{--c:#ffcf33;--t:#111}.binder .money{--c:#d93f3f;--t:#fff}.binder .limits{--c:#2d68d8;--t:#fff}.binder .law{--c:#5d6963;--t:#fff}
+.leaf i{position:absolute;height:1.25%;background:var(--c);opacity:.36;mix-blend-mode:multiply;transform-origin:0 0;animation:stroke .3s calc(.35s + var(--i)*.12s) ease-out both}
+.leaf i.time{opacity:.7}
+@keyframes stroke{from{transform:scaleX(0)}}
+.flag{position:absolute;left:calc(100% - 14px);height:34px;padding:0 26px 0 24px;border:0;background:var(--c);color:var(--t);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%);font:500 16px/34px var(--text),sans-serif;white-space:nowrap;cursor:pointer;transition:transform .25s;animation:stick .4s cubic-bezier(.2,1.3,.5,1) both}
+@keyframes stick{from{transform:translateX(-70%)}}
+.flag:hover,.flag[aria-pressed=true]{transform:translateX(10px)}
+.flag:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.quote{position:relative;z-index:40;height:148px;padding:20px 36px;background:#fff;box-shadow:inset 0 0 0 1px #cfd3d9}
+.quote p:first-child{display:flex;gap:12px;margin-bottom:4px}
+.quote b{font-weight:600}
+.quote span{color:var(--soft)}
+
 .lead .roll>div{background:#fff}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
 .figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -255,6 +274,7 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .slot{height:56px;margin:6px 0}
 .why{height:40px}
 .why button{padding:5px 14px}
+.quote{height:170px;padding:18px 20px}
 }
 @media(max-width:560px){
 .at0,.at1{grid-template-columns:repeat(8,minmax(0,1fr))}
@@ -283,6 +303,10 @@ li span{grid-column:2;grid-row:2}
 .figures dd{grid-column:1;grid-row:1;font-size:44px}
 .figures dt{grid-column:2;margin:0}
 .fetch{flex-direction:column;align-items:flex-start}
+.folder{width:calc(100% - 68px);margin:18px 0 0 14px}
+.flag{width:58px;height:24px;padding:0}
+.flag span{display:none}
+.quote{height:226px;font-size:16px}
 .shop{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
