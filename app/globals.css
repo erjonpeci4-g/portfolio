@@ -330,6 +330,98 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .key i{margin-right:18px;border-bottom:3px solid;font-style:normal}
 .key a{color:inherit}
 
+/* EU Buyers: every tender of a buyer is a mark, and the tall ones went abroad. */
+.hunt{padding:32px;background:#eef6fb;color:#14264b}
+.sell{margin:-32px -32px 24px;padding:28px 32px;background:#bfdbed}
+.sell p{font-weight:500}
+.sell div{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:4px}
+.sell button{padding:2px 0;border:0;border-bottom:3px solid #0000;background:none;color:#14264b;font:600 clamp(24px,3.4vw,32px)/1.3 var(--text),sans-serif;letter-spacing:-.025em;opacity:.55;cursor:pointer}
+.sell button:hover{opacity:1}
+.sell button[aria-pressed=true]{border-color:#cf1259;opacity:1}
+.legend{font-size:15px}
+.hunt .legend b{color:#cf1259;font-weight:600}
+.hunt ul{min-height:425px}
+.hunt li{grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) 150px;gap:20px;align-items:center;height:85px;margin:0;border-bottom:1px solid #c3d6e2}
+.hunt li b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.25}
+.hunt li span{display:block;grid-area:auto;color:#4b5b78;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hunt em{color:#cf1259;font-style:normal}
+.hunt li>div:last-child b{font-size:21px}
+.marks{display:flex;align-items:flex-end;gap:2px;height:32px}
+.marks i{flex:0 1 4px;height:12px;background:#14264b;transform-origin:0 100%;animation:grow .3s both}
+.marks .out{height:32px;background:#cf1259}
+@keyframes grow{from{transform:scaleY(0)}}
+.hunt ul+.legend{margin-top:18px}
+
+/* Import Gap: sixteen years of trade on the side of a shipping container. */
+.container{padding:12px;background:#7d1f14}
+.load{padding:28px 28px 20px;background:repeating-linear-gradient(90deg,#a32c1e 0 26px,#912519 26px 30px,#a32c1e 30px 34px,#b13a2b 34px 38px);color:#fff}
+.goods{display:flex;flex-wrap:wrap;gap:8px}
+.goods button{padding:7px 14px;border:2px solid #fff;background:#8a2217;color:#fff;font:600 16px/1.4 var(--text),sans-serif;cursor:pointer}
+.goods button:hover{background:#6d190f}
+.goods button[aria-pressed=true]{background:#fff;color:#7d1f14}
+.weigh{display:flex;flex-wrap:wrap;gap:8px 48px;margin:28px 0 20px}
+.weigh p{font-size:clamp(34px,5vw,50px);line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.weigh span{display:block;margin-top:4px;font-size:16px;font-weight:500;letter-spacing:0}
+.weigh span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;background:#fff}
+.weigh .ours span:before{background:#ffc73a}
+.years{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:8px;height:210px;border-bottom:3px solid #fff}
+.years div{display:flex;align-items:flex-end;gap:2px}
+.years i{flex:1;background:#fff;transition:height .6s cubic-bezier(.2,.8,.2,1);transition-delay:inherit}
+.years .ours{background:#ffc73a}
+.span{display:flex;justify-content:space-between;margin-top:8px;font-weight:500}
+
+/* Border Wait: a passport page, with one car for every five minutes of queue. */
+.passport{padding:30px 32px;border-radius:18px;background:repeating-radial-gradient(ellipse 60px 22px at 50% 50%,#0000 0 9px,#dfe6d6 9px 10px) 0 0/80px 24px,#f8f9f3;color:#17233a}
+.visa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:10px}
+.visa p{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.visa div{display:flex;border:1.5px solid #17233a;border-radius:99px;background:#fff;overflow:hidden}
+.visa button{padding:9px 20px;border:0;background:none;color:#17233a;font:600 16px/1.4 var(--text),sans-serif;cursor:pointer}
+.visa button[aria-pressed=true]{background:#17233a;color:#fff}
+.visa button:focus-visible{outline-offset:-5px;border-radius:99px}
+.road{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 16px;padding:16px 0 14px;border-bottom:1.5px solid #17233a}
+.road strong{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.queue{grid-column:1/3;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px 0;align-content:start;height:20px;margin-top:4px}
+.queue.two{height:44px}
+.queue svg{display:block;width:calc(100% - 2px);fill:#b01e2e;animation:park .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes park{from{transform:translateX(120px);opacity:0}}
+.passport .legend{margin-top:14px}
+
+/* Coal and Smog: two switches over the same town. Only one of them changes the air much. */
+.smog{background:#22272b;color:#fff}
+.smog>svg{display:block;width:100%;height:auto}
+.smog circle{fill:#7b5a1c;transition:opacity .7s}
+.plume{fill:#8b2c5c;opacity:.75;transform-origin:153px 118px;transition:transform .8s}
+.fire{fill:#4a4f55;transition:opacity .6s}
+.levers{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:20px 32px;align-items:end;padding:22px 28px 26px}
+.levers fieldset{display:flex;margin:0;padding:0;border:0}
+.levers legend{margin-bottom:8px;padding:0;font-weight:500}
+.levers button{padding:10px 18px;border:1.5px solid #fff;background:none;color:#fff;font:600 16px/1.4 var(--text),sans-serif;cursor:pointer}
+.levers button+button{border-left:0}
+.levers button:hover{background:#3a4147}
+.levers button[aria-pressed=true]{background:#fff;color:#22272b}
+.levers p{display:flex;align-items:center;justify-content:flex-end;gap:14px;font-size:16px;line-height:1.35}
+.levers strong{flex:none;color:#f2c25c;font-size:58px;line-height:1;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* Same Product: three shelf tags, the lowest in yellow. */
+.aisle{padding:28px;background:#dfe2e5;color:#241f2b}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button,.unit button{padding:8px 14px;border:1.5px solid #241f2b;border-radius:4px;background:none;color:#241f2b;font:500 16px/1.4 var(--text),sans-serif;cursor:pointer}
+.pick button:hover,.unit button:hover{background:#fff}
+.pick button[aria-pressed=true],.unit button[aria-pressed=true]{background:#241f2b;color:#fff}
+.pick span{opacity:.75}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0;padding:14px;background:linear-gradient(#a3aab1,#878f97 30%,#a0a7ae 60%,#7d858d)}
+.tag{height:176px;padding:14px 18px;border-radius:3px;background:#fff;box-shadow:0 2px 3px rgb(0 0 0/.25);animation:slot .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slot{from{transform:translateY(14px);opacity:0}}
+.tag.least{background:#ffd91a}
+.tag b{font-size:18px;font-weight:600}
+.tag p{display:flex;align-items:flex-start;margin-top:10px;font-size:clamp(64px,10vw,96px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.tag sup{margin-left:3px;font-size:.48em;line-height:1.15;vertical-align:baseline}
+.tag small{align-self:flex-end;margin:0 0 .4em 8px;font-size:26px;line-height:1;letter-spacing:0}
+.tag .none{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.35}
+.unit{display:flex}
+.unit button:first-child{border-radius:4px 0 0 4px}
+.unit button:last-child{border-left:0;border-radius:0 4px 4px 0}
+
 .lead .roll>div{background:#fff}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
 .figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -375,6 +467,8 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .result{padding:0 6px}
 .result:only-child{grid-column:1}
 .book div{height:42px}
+.levers{grid-template-columns:auto minmax(0,1fr)}
+.levers p{grid-column:1/3;justify-content:flex-start}
 }
 @media(max-width:560px){
 .titra .film p{font-size:15px;bottom:27%}
@@ -405,6 +499,8 @@ li span{grid-column:2;grid-row:2}
 .figures{grid-template-columns:minmax(0,1fr);gap:20px}
 .figures div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
 .figures dd{grid-column:1;grid-row:1;font-size:44px}
+.figures.long div{grid-template-columns:132px minmax(0,1fr)}
+.figures.long dd{font-size:33px}
 .seconds div{grid-template-columns:124px minmax(0,1fr)}
 .call p{height:120px;font-size:17px}
 .call p.caller{height:94px}
@@ -415,5 +511,27 @@ li span{grid-column:2;grid-row:2}
 .flag span{display:none}
 .quote{height:226px;font-size:16px}
 .shop{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hunt{padding:20px 18px}
+.sell{margin:-20px -18px 18px;padding:20px 18px}
+.hunt ul{min-height:620px}
+.hunt li{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-content:center;height:124px}
+.hunt li .marks{grid-column:1/3;grid-row:2}
+.hunt li>div:last-child{max-width:130px;text-align:right}
+.container{padding:8px}
+.load{padding:20px 16px 14px}
+.years{gap:3px;height:170px}
+.years div{gap:0}
+.passport{padding:22px 18px}
+.queue{height:9px}
+.queue.two{height:22px}
+.levers{gap:16px 20px;padding:18px}
+.levers button{padding:9px 13px}
+.aisle{padding:18px 14px}
+.shelf{gap:8px;padding:8px}
+.tag{height:124px;padding:10px}
+.tag b{font-size:15px}
+.tag p{font-size:46px}
+.tag small{font-size:17px;margin-left:4px}
+.tag .none{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

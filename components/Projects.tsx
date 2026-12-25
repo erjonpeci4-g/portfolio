@@ -1,11 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Border from './Border';
+import Buyers from './Buyers';
 import Contracts from './Contracts';
 import Desk from './Desk';
 import { Credit, Retail, Scenes } from './Graphs';
-import { CallIcon, ContractIcon, ReceiptIcon, ShopIcon, SubtitleIcon, TicketIcon } from './Icons';
+import { BarrierIcon, CallIcon, ChimneyIcon, ContainerIcon, ContractIcon, MarksIcon, ReceiptIcon, ShopIcon, SubtitleIcon, TagIcon, TicketIcon } from './Icons';
+import Imports from './Imports';
 import Preview from './Preview';
+import Prices from './Prices';
 import Shop from './Shop';
+import Smog from './Smog';
 import Subtitles from './Subtitles';
 import Tenders from './Tenders';
 import Tickets from './Tickets';
@@ -37,6 +42,11 @@ const projects: { type: string; icon?: React.ReactNode; name: string; kind: stri
   { type: 'AI engineering', icon: <ReceiptIcon />, name: 'Support Desk', kind: 'An AI that answers a shop’s customers with as little computing as each question needs.', Graph: Till },
   { type: 'AI engineering', icon: <ShopIcon />, name: 'Ask Your Shop', kind: 'An AI model that answers plain questions about a shop’s sales by writing the database query.', Graph: Shop },
   { type: 'AI engineering', icon: <SubtitleIcon />, name: 'Albanian Subtitles', kind: 'A speech model I trained to write subtitles for Albanian videos.', Graph: Subtitles },
+  { type: 'Data engineering', icon: <ChimneyIcon />, name: 'Coal and Smog', kind: 'Is Kosovo’s smog from the power plants or from heating? Ten years of official data, put together.', Graph: Smog },
+  { type: 'Data engineering', icon: <BarrierIcon />, name: 'Border Wait', kind: 'How long you wait at each border crossing of Kosovo, now and at the time you travel.', Graph: Border },
+  { type: 'Data engineering', icon: <ContainerIcon />, name: 'Import Gap', kind: 'What Kosovo keeps buying from abroad, and what it could make itself.', Graph: Imports },
+  { type: 'Data engineering', icon: <MarksIcon />, name: 'EU Buyers', kind: 'Which public buyers in Europe really give contracts to companies from other countries.', Graph: Buyers },
+  { type: 'Data engineering', icon: <TagIcon />, name: 'Same Product', kind: 'What the same pack costs in the supermarkets of three countries, in euros and in minutes of work.', Graph: Prices },
   { type: 'Deep learning', name: 'Scene classifier', kind: 'Show it a photo', about: 'I trained a model to tell where a photo was taken, in a team of three. Glaciers and mountains were the hard part.', how: 'I used 14,000 photos from the Intel image dataset and retrained EfficientNet-B2, a network that had already learned from over a million photos. The code is a Python notebook using PyTorch.', Graph: Scenes },
   { type: 'Deep learning', name: 'Credit default model', kind: 'Will they pay?', about: 'I built a model that predicts who will miss a card payment, in a team of three. The final network is 50 times smaller than the first.', how: 'The data covers 30,000 card customers in Taiwan, from the UCI repository. The model is a small residual neural network, written in Python with PyTorch.', Graph: Credit },
   { type: 'Big data', name: 'Retail recommender', kind: 'Fill a basket', about: 'I went through a million rows of shop sales to find out what people buy together.', how: 'The data is Online Retail II from UCI, real orders from a UK online shop. I used the FP-Growth algorithm and wrote the code in Python with PySpark.', Graph: Retail },

@@ -57,3 +57,41 @@ export const SubtitleIcon = () => (
     <path fill="#ffb020" d="M18 37h28v3H18z" />
   </svg>
 );
+
+/** The marks of one buyer's tenders: tall ones went abroad. */
+export const MarksIcon = () => (
+  <svg viewBox="0 0 64 56" aria-hidden="true">
+    {[1, 1, 0, 1, 1, 1, 0, 1].map((m, i) => <path key={i} fill={m ? '#cf1259' : '#14264b'} d={`M${i * 8.4} ${m ? 0 : 34}h5v${m ? 56 : 22}h-5z`} />)}
+  </svg>
+);
+
+/** The back of a shipping container. */
+export const ContainerIcon = () => (
+  <svg viewBox="0 0 64 60" aria-hidden="true">
+    <path fill="#a32c1e" d="M0 0h64v60H0z" /><path fill="#7d1f14" d="M5 6h25v48H5zM34 6h25v48H34z" />
+    <path stroke="#c9503f" strokeWidth="3" d="M10 6v48M17.5 6v48M25 6v48M39 6v48M46.5 6v48M54 6v48" /><path stroke="#fff" strokeWidth="2.5" d="M28 3v54M36 3v54M23 32h5M36 32h5" />
+  </svg>
+);
+
+/** A car at the barrier. */
+export const BarrierIcon = () => (
+  <svg viewBox="0 0 64 52" aria-hidden="true">
+    <path fill="#17233a" d="M0 8h7v44H0z" /><path fill="#fff" stroke="#b01e2e" strokeWidth="1.5" d="M4 11h59v7H4z" /><path fill="#b01e2e" d="M12 11h9l-4 7H8zM30 11h9l-4 7h-9zM48 11h9l-4 7h-9z" />
+    <path fill="#17233a" d="M14 45V35l8-3 7-9h18l7 9 9 3v10z" /><path fill="#f8f9f3" d="M27 32l4-5h6v5zM40 27h5l4 5h-9z" /><circle cx="25" cy="45" r="6" fill="#17233a" stroke="#fff" strokeWidth="2" /><circle cx="52" cy="45" r="6" fill="#17233a" stroke="#fff" strokeWidth="2" />
+  </svg>
+);
+
+/** A house in winter, with the stove on. */
+export const ChimneyIcon = () => (
+  <svg viewBox="0 0 64 66" aria-hidden="true">
+    <path fill="#b9924a" d="M46 24c-9-9 5-13 0-24 12 4 20 15 9 24z" /><path fill="#a65a41" d="M44 26h11v18H44zM0 46l30-25 30 25z" /><path fill="#dccaa6" d="M6 44h48v22H6z" /><path fill="#ffc04d" d="M15 50h10v9H15zM35 50h10v9H35z" />
+  </svg>
+);
+
+/** A shelf price tag. */
+export const TagIcon = () => (
+  <svg viewBox="0 0 64 46" aria-hidden="true">
+    <path fill="#ffd91a" d="M0 0h64v46H0z" /><path fill="none" stroke="#241f2b" strokeWidth="6" d="M10 8h6v25" /><path fill="none" stroke="#241f2b" strokeWidth="3.5" d="M25 9h9L28 20M39 9h6v10h-6z" />
+    <path fill="#241f2b" d="M25 27h2v12h-2zM29 27h4v12h-4zM35 27h1.500v12H35zM39 27h3v12h-3zM44 27h1.500v12H44zM48 27h4v12h-4zM54 27h2v12h-2z" />
+  </svg>
+);

@@ -48,7 +48,7 @@ export function Figure({ value, unit = '%', digits = 0, text }: { value: number;
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [seen, value]);
-  return <div ref={ref}><dt>{text}</dt><dd>{n.toFixed(digits)}{unit}</dd></div>;
+  return <div ref={ref}><dt>{text}</dt><dd>{n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}{unit}</dd></div>;
 }
 
 export function Run({ file, size, note, needs }: { file: string; size: string; note: string; needs?: React.ReactNode }) {
