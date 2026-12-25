@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // True once the element has been on screen. Closed projects have no height, so this waits until one is opened.
-function useSeen<T extends HTMLElement>() {
+export function useSeen<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
