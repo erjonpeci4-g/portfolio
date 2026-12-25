@@ -41,7 +41,7 @@ export default function Border() {
     <div className="graph">
       <Demo />
       <dl className="figures long">
-        <Figure value={15342} unit="" text="official waiting times brought back from web archives. The ministry only shows the current table" />
+        <Figure value={15446} unit="" text="official waiting times, nearly all brought back from web archives. The ministry only shows the current table" />
         <Figure value={54} text="of summer tables showed 20 minutes or more when leaving through Merdarë. Through Hani i Elezit it was 2%" />
         <Figure value={8.5} unit=" h" digits={1} text="is the longest wait I found: Merdarë on 6 January 2024, with a queue of 4.5 km" />
       </dl>
