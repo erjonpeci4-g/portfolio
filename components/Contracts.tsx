@@ -56,7 +56,7 @@ export default function Contracts() {
       <Demo />
       <dl className="figures">
         <Figure value={88} text="of the clauses lawyers marked are found, up from 69% before I trained it" />
-        <Figure value={87} text="of what it shows is right, also up from 69%" />
+        <Figure value={88} text="of what it shows is right, also up from 69%" />
         <Figure value={1.8} digits={1} unit="×" text="as fast as Ollama, on an engine I wrote myself" />
       </dl>
       <p className="hint">Measured on 100 contracts it had never seen. Speed was timed on three others. The contract above is one where it got everything right.</p>
