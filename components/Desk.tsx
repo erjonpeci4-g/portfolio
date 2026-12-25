@@ -6,22 +6,22 @@ import { Again, Figure, Run, still, useSeen } from './Demo';
 // One recorded practice call: who spoke when, in seconds, and how long Front Desk took to answer.
 type Line = { who: 'caller' | 'desk'; from: number; to: number; text: string; lost?: string; took?: number };
 const lines: Line[] = [
-  { who: 'desk', from: 0.15, to: 1.9, text: 'Hello, Fernhill Dental. I’m the', lost: ' automated assistant. How can I help?' },
-  { who: 'caller', from: 1.4, to: 2.55, text: 'Excuse me, one question.' },
-  { who: 'desk', from: 3.45, to: 6.9, text: 'Hello, Fernhill Dental. I’m the automated assistant. How can I help?' },
-  { who: 'caller', from: 5.8, to: 6.95, text: 'Okay, sorry, go on.' },
-  { who: 'caller', from: 7.2, to: 12.45, text: 'Good morning, can I book a regular check-up for January twenty fifth at two PM?' },
-  { who: 'desk', from: 14.8, to: 19.8, text: 'Monday, January 25th at 2 PM with Doctor Lewis is free. What name is it for?', took: 2.3 },
-  { who: 'caller', from: 20.35, to: 21.3, text: 'Julia Sullivan.' },
-  { who: 'desk', from: 22.85, to: 24.55, text: 'Thanks, Julia. And your phone number?', took: 1.5 },
-  { who: 'caller', from: 25.1, to: 29.25, text: 'It’s six one seven, five five five, oh one five one.' },
-  { who: 'desk', from: 30.2, to: 39.25, text: 'So that’s a check-up, Monday, January 25th at 2 PM with Doctor Lewis, for Julia Sullivan, on 617-555-0151. Shall I book it?', took: 0.9 },
-  { who: 'caller', from: 39.9, to: 40.2, text: 'Yes.' },
-  { who: 'desk', from: 40.75, to: 42.35, text: 'You’re booked, Julia. Anything else?', took: 0.5 },
-  { who: 'caller', from: 43, to: 44.35, text: 'No, that’s all. Thank you.' },
-  { who: 'desk', from: 45.85, to: 48.05, text: 'Thanks for calling Fernhill Dental. Goodbye!', took: 1.4 },
+  { who: 'desk', from: 0.05, to: 1.95, text: 'Hello, Fernhill Dental. I’m the', lost: ' automated assistant. How can I help?' },
+  { who: 'caller', from: 1.45, to: 2.65, text: 'Excuse me, one question.' },
+  { who: 'desk', from: 3.2, to: 6.65, text: 'Hello, Fernhill Dental. I’m the automated assistant. How can I help?' },
+  { who: 'caller', from: 6.05, to: 7.2, text: 'Okay, sorry, go on.' },
+  { who: 'caller', from: 7.4, to: 12.05, text: 'Good morning, can I book a regular check-up for January twenty fifth at two PM?' },
+  { who: 'desk', from: 14, to: 19.1, text: 'Monday, January 25th at 2 PM with Doctor Lewis is free. What name is it for?', took: 2 },
+  { who: 'caller', from: 19.65, to: 20.55, text: 'Julia Sullivan.' },
+  { who: 'desk', from: 22, to: 23.8, text: 'Thanks, Julia. And your phone number?', took: 1.5 },
+  { who: 'caller', from: 24.45, to: 28.6, text: 'It’s six one seven, five five five, oh one five one.' },
+  { who: 'desk', from: 29.2, to: 38.9, text: 'So that’s a check-up, Monday, January 25th at 2 PM with Doctor Lewis, for Julia Sullivan, on 617-555-0151. Shall I book it?', took: 0.7 },
+  { who: 'caller', from: 39.65, to: 40.15, text: 'Yes.' },
+  { who: 'desk', from: 40.45, to: 42.15, text: 'You’re booked, Julia. Anything else?', took: 0.3 },
+  { who: 'caller', from: 42.8, to: 44.2, text: 'No, that’s all. Thank you.' },
+  { who: 'desk', from: 45.6, to: 47.75, text: 'Thanks for calling Fernhill Dental. Goodbye!', took: 1.4 },
 ];
-const END = 48.1, FOUND = 14.8, BOOKED = 40.7;
+const END = 47.8, FOUND = 14, BOOKED = 40.4;
 // The day in the clinic's book before the call. Each row is half an hour.
 const day = [['2:00', ''], ['2:30', ''], ['3:00', ''], ['3:30', 'Karl Lamb'], ['4:00', '']];
 
@@ -76,7 +76,7 @@ function Demo() {
   const said = (who: Line['who']) => lines.findLast((l) => l.who === who && l.from <= at);
   const words = (who: Line['who'], name: string) => {
     const l = said(who);
-    return <p className={`${who === 'desk' ? 'us' : who}${l && at <= l.to + 0.4 ? ' now' : ''}`}><b>{name}</b>{l && <span>{l.text}{l.lost && <s>{at > 1.9 ? l.lost : ''}</s>}</span>}</p>;
+    return <p className={`${who === 'desk' ? 'us' : who}${l && at <= l.to + 0.4 ? ' now' : ''}`}><b>{name}</b>{l && <span>{l.text}{l.lost && <s>{at > 1.95 ? l.lost : ''}</s>}</span>}</p>;
   };
   return (
     <>
@@ -86,7 +86,7 @@ function Demo() {
           <div className="wave" aria-hidden="true">
             <svg ref={strip} width={END * 100} height={148} viewBox={`0 0 ${END * 100} 148`}>
               <path className="caller" d={waves.caller} /><path d={waves.desk} />
-              <text x={200} y={108}>Stops in 0.5 s</text>
+              <text x={200} y={108}>Stops in 0.6 s</text>
               {lines.map((l, i) => l.took && <g key={l.from}><rect x={lines[i - 1].to * 100 + 4} y={62} width={(l.from - lines[i - 1].to) * 100 - 8} height={24} rx={12} /><text x={(l.from + lines[i - 1].to) * 50} y={79} textAnchor="middle">{l.took} s</text></g>)}
             </svg>
           </div>
@@ -114,13 +114,13 @@ export default function Desk() {
     <div className="graph">
       <Demo />
       <dl className="figures seconds">
-        <Figure value={85} text="of 120 test calls ended with the right booking, against 9% for a simple version on the same models" />
-        <Figure value={0.92} digits={2} unit="s" text="is the typical wait for an answer, down from 2.9 seconds" />
-        <Figure value={0.68} digits={2} unit="s" text="is how fast it stops talking when you interrupt" />
+        <Figure value={90} text="of 120 test calls ended with the right booking, against 9% for a simple version on the same models" />
+        <Figure value={0.84} digits={2} unit="s" text="is the typical wait for an answer, down from 2.9 seconds" />
+        <Figure value={0.71} digits={2} unit="s" text="is how fast it stops talking when you interrupt" />
       </dl>
-      <p className="hint">Every caller was a computer voice reading lines I prepared, and the clinic is made up. The call above is a practice one where everything went right. I fixed two mistakes with dates and times after the test and did not run it again.</p>
-      <Run file="front-desk" size="3 MB" needs={<>You need <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.11 or newer. An NVIDIA graphics card makes it answer faster.</>} note="For Windows. The first start downloads about 2.3 GB, so keep 4 GB free. After that, calls never leave your laptop." />
-      <p className="hint">Built with Qwen3 1.7B, NVIDIA Parakeet for listening and Piper for the voice. The model understands the caller, and ordinary code checks the calendar and makes the booking.</p>
+      <p className="hint">Every caller was a computer voice reading lines I prepared, and the clinic is made up. The call above is a practice one where everything went right. The first version got 85%. I then improved it and tested it with the same callers, so new ones could score lower. It still sometimes stops talking when nobody interrupted.</p>
+      <Run file="front-desk" size="5 MB" needs={<>You need <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.11 or newer. An NVIDIA graphics card makes it answer faster.</>} note="For Windows. The first start downloads about 2.4 GB, so keep 4 GB free. After that, calls never leave your laptop." />
+      <p className="hint">Built with Qwen3 1.7B, NVIDIA Parakeet for listening and Supertonic 3 for the voice. The model understands the caller, and ordinary code checks the calendar and makes the booking.</p>
     </div>
   );
 }
