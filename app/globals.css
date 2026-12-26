@@ -409,15 +409,14 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .pick button:hover,.unit button:hover{background:#fff}
 .pick button[aria-pressed=true],.unit button[aria-pressed=true]{background:#241f2b;color:#fff}
 .pick span{opacity:.75}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0;padding:14px;background:linear-gradient(#a3aab1,#878f97 30%,#a0a7ae 60%,#7d858d)}
-.tag{height:176px;padding:14px 18px;border-radius:3px;background:#fff;box-shadow:0 2px 3px rgb(0 0 0/.25);animation:slot .35s cubic-bezier(.2,.8,.2,1) both}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0;padding:14px;background:linear-gradient(#a3aab1,#878f97 30%,#a0a7ae 60%,#7d858d)}
+.tag{height:156px;padding:14px 14px;border-radius:3px;background:#fff;box-shadow:0 2px 3px rgb(0 0 0/.25);animation:slot .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slot{from{transform:translateY(14px);opacity:0}}
 .tag.least{background:#ffd91a}
 .tag b{font-size:18px;font-weight:600}
-.tag p{display:flex;align-items:flex-start;margin-top:10px;font-size:clamp(64px,10vw,96px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.tag p{display:flex;align-items:flex-start;margin-top:10px;font-size:clamp(52px,7vw,72px);line-height:1;font-weight:700;letter-spacing:-.05em}
 .tag sup{margin-left:3px;font-size:.48em;line-height:1.15;vertical-align:baseline}
-.tag small{align-self:flex-end;margin:0 0 .4em 8px;font-size:26px;line-height:1;letter-spacing:0}
-.tag .none{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.35}
+.tag small{align-self:flex-end;margin:0 0 .3em 6px;font-size:22px;line-height:1;letter-spacing:0}
 .unit{display:flex}
 .unit button:first-child{border-radius:4px 0 0 4px}
 .unit button:last-child{border-left:0;border-radius:0 4px 4px 0}
@@ -527,11 +526,10 @@ li span{grid-column:2;grid-row:2}
 .levers{gap:16px 20px;padding:18px}
 .levers button{padding:9px 13px}
 .aisle{padding:18px 14px}
-.shelf{gap:8px;padding:8px}
-.tag{height:124px;padding:10px}
+.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+.tag{height:112px;padding:10px}
 .tag b{font-size:15px}
 .tag p{font-size:46px}
 .tag small{font-size:17px;margin-left:4px}
-.tag .none{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
