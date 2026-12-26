@@ -2,8 +2,8 @@
 import { useRef, useState } from 'react';
 
 /* A link that opens a PDF or a website on top of the page. PDF pages are images, so it also works on phones. */
-export default function Preview({ label, title, file, pages = 0, folder, size = [0, 0] }: {
-  label: React.ReactNode; title: string; file: string; pages?: number; folder?: string; size?: [number, number];
+export default function Preview({ label, title, file, pages = 0, folder, size = [0, 0], children }: {
+  label: React.ReactNode; title: string; file: string; pages?: number; folder?: string; size?: [number, number]; children?: React.ReactNode;
 }) {
   const box = useRef<HTMLDialogElement>(null);
   const [seen, setSeen] = useState(false);
@@ -28,9 +28,9 @@ export default function Preview({ label, title, file, pages = 0, folder, size = 
         </div>
         {pages ? (
           <div className="pages" tabIndex={0}>
-            {seen && Array.from({ length: pages }, (_, i) => (
+            {seen && (children ?? Array.from({ length: pages }, (_, i) => (
               <img key={i} src={`/${folder}/${i + 1}.webp`} alt={`Page ${i + 1}`} width={size[0]} height={size[1]} loading="lazy" />
-            ))}
+            )))}
           </div>
         ) : seen && <iframe src={file} title={title} />}
       </dialog>

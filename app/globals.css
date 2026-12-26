@@ -37,6 +37,13 @@ header p{max-width:34em;font-size:19px}
 .preview iframe{flex:1;width:100%;border:0}
 .preview:has(iframe){width:calc(100% - 24px)}
 .pages{flex:1;overflow:auto;overscroll-behavior:contain;background:#f1f2f4}
+.sheet{position:relative}
+.sheet img{display:block;width:100%;height:auto;background:#fff}
+.sheet a{position:absolute;border-radius:3px}
+.sheet a:hover{background:rgb(36 99 235/.14)}
+.cv{max-width:940px;padding-top:32px}
+.cvbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cv .sheet{border:1px solid #d5d7dc;border-radius:6px;overflow:hidden}
 .pages img{display:block;width:100%;height:auto;margin-bottom:8px;background:#fff}
 html:has(dialog[open]){overflow:hidden}
 video{display:block;width:100%;height:auto;border-radius:8px;background:#111}
