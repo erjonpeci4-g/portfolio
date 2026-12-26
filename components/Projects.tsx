@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Border from './Border';
 import Buyers from './Buyers';
 import Contracts from './Contracts';
@@ -58,40 +59,31 @@ const types = [...new Set(projects.map((p) => p.type))];
 
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 
-// Slides the page until the project's row sits near the top, while the open one above it may still be closing. Scrolling yourself stops it.
-function glide(row: HTMLElement) {
-  if (still()) { requestAnimationFrame(() => row.scrollIntoView()); return () => {}; }
-  const from = row.getBoundingClientRect().top, start = performance.now();
-  let frame = 0;
-  const stop = () => { cancelAnimationFrame(frame); for (const e of ['wheel', 'touchstart', 'keydown']) removeEventListener(e, stop); };
-  const tick = (now: number) => {
-    const t = Math.min(1, Math.max(0, now - start) / 650);
-    scrollBy({ top: row.getBoundingClientRect().top - from * (1 - t) ** 3, behavior: 'instant' });
-    if (t < 1) frame = requestAnimationFrame(tick); else stop();
-  };
-  frame = requestAnimationFrame(tick);
-  for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, stop, { passive: true });
-  return stop;
-}
-
 export default function Projects() {
-  const [open, setOpen] = useState(-1);
-  const stop = useRef(() => {});
-  const go = (i: number, move: boolean) => {
+  // `cut` closes a project at once. It is only off when a project is closed from its own row, which rolls shut.
+  const [{ open, cut }, setOpen] = useState({ open: -1, cut: true });
+  const go = (i: number, end = false) => {
     document.querySelector('video')?.pause();
-    stop.current();
-    const name = slug(projects[i].name), next = open === i ? -1 : i;
-    setOpen(next);
+    const name = slug(projects[i].name), row = document.getElementById(name)!, next = open === i ? -1 : i;
+    const before = row.getBoundingClientRect();
+    flushSync(() => setOpen({ open: next, cut: next >= 0 || end }));
     history.replaceState(null, '', next < 0 ? location.pathname : `#${name}`);
-    if (move) stop.current = glide(document.getElementById(name)!);
+    if (next < 0 && !end) return;
+    // The page is corrected once, so nothing on screen jumps. Then the browser does the slide itself: moving it on every frame shakes on iPhones.
+    const now = row.getBoundingClientRect();
+    if (end) scrollBy({ top: Math.min(now.bottom - Math.min(before.bottom, innerHeight - 24), now.top - 24), behavior: 'instant' });
+    else {
+      scrollBy({ top: now.top - before.top, behavior: 'instant' });
+      scrollBy({ top: row.getBoundingClientRect().top - 8, behavior: still() ? 'instant' : 'smooth' });
+    }
   };
   // A link such as /projects#kosovo-tenders opens that project.
   useEffect(() => {
     const show = () => {
       const i = projects.findIndex((p) => `#${slug(p.name)}` === location.hash);
       if (i < 0) return;
-      setOpen(i);
-      document.getElementById(slug(projects[i].name))?.scrollIntoView();
+      setOpen({ open: i, cut: true });
+      requestAnimationFrame(() => document.getElementById(slug(projects[i].name))?.scrollIntoView());
     };
     show();
     addEventListener('hashchange', show);
@@ -103,14 +95,14 @@ export default function Projects() {
         <div key={type} className="type">
           <h2>{type}</h2>
           {projects.map(({ name, kind, about, how, icon, Graph, ...p }, i) => p.type === type && (
-            <section key={name} id={slug(name)} className={`item${icon ? ' lead' : ''}${open === i ? ' open' : ''}`}>
+            <section key={name} id={slug(name)} className={`item${icon ? ' lead' : ''}${open === i ? ' open' : ''}${cut ? ' cut' : ''}`}>
               <h3>
-                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => go(i, open !== i)}>
+                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => go(i)}>
                   {icon}<b>{name}</b><span>{kind}</span>
                   <svg className="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
                 </button>
               </h3>
-              <div className="roll" id={`p${i}`}><div>{about && <p className="about">{about}</p>}{how && <p className="how">{how}</p>}<Graph /><button type="button" className="close" onClick={() => { go(i, true); document.querySelector<HTMLElement>(`#${slug(name)} button`)?.focus({ preventScroll: true }); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>Close</button></div></div>
+              <div className="roll" id={`p${i}`}><div>{about && <p className="about">{about}</p>}{how && <p className="how">{how}</p>}<Graph /><button type="button" className="close" onClick={() => { document.querySelector<HTMLElement>(`#${slug(name)} button`)?.focus({ preventScroll: true }); go(i, true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>Close</button></div></div>
             </section>
           ))}
         </div>
