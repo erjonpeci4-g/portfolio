@@ -4,7 +4,7 @@ import Preview from '@/components/Preview';
 type Item = { logo: string; title: string; place: string; link?: string; when: string; text?: string };
 
 const jobs: Item[] = [
-  { logo: 'borek.jpg', title: 'AI Engineer', place: 'Borek Solutions Group', link: 'https://boreksolutions.de/', when: 'May 2025 to now', text: 'I build AI Suite, a live platform where a voice agent interviews employees and finds the work worth automating. I built its OpenAI Realtime voice link, tool calling and structured outputs.' },
+  { logo: 'borek.jpg', title: 'AI Engineer', place: 'Borek Solutions Group', link: 'https://boreksolutions.de/', when: 'May 2025 to now', text: 'I’m an AI Engineer. I build AI products end to end: voice agents, RAG assistants, fine-tuned language and speech models, and the data pipelines behind them.' },
   { logo: 'krio.png', title: 'Founder', place: 'Krio', link: 'https://www.krio.studio/', when: 'Oct 2026 to now', text: 'A freelance studio for custom software and AI.' },
   { logo: 'spinp.jpg', title: 'Software Engineer', place: 'SPINP', link: 'https://spinp.tech/', when: 'Sep 2024 to Feb 2025' },
   { logo: 'devolli.jpg', title: 'Information Technology Analyst', place: 'Devolli Corporation', link: 'https://devolligroup.com/', when: 'Apr to Sep 2024' },
