@@ -1,8 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Border from './Border';
 import Buyers from './Buyers';
 import Contracts from './Contracts';
+import { still } from './Demo';
 import Desk from './Desk';
 import { Credit, Retail, Scenes } from './Graphs';
 import { BarrierIcon, CallIcon, ChimneyIcon, ContainerIcon, ContractIcon, MarksIcon, ReceiptIcon, ShopIcon, SubtitleIcon, TagIcon, TicketIcon } from './Icons';
@@ -57,8 +58,33 @@ const types = [...new Set(projects.map((p) => p.type))];
 
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 
+// Slides the page until the project's row sits near the top, while the open one above it may still be closing. Scrolling yourself stops it.
+function glide(row: HTMLElement) {
+  if (still()) { requestAnimationFrame(() => row.scrollIntoView()); return () => {}; }
+  const from = row.getBoundingClientRect().top, start = performance.now();
+  let frame = 0;
+  const stop = () => { cancelAnimationFrame(frame); for (const e of ['wheel', 'touchstart', 'keydown']) removeEventListener(e, stop); };
+  const tick = (now: number) => {
+    const t = Math.min(1, Math.max(0, now - start) / 650);
+    scrollBy({ top: row.getBoundingClientRect().top - from * (1 - t) ** 3, behavior: 'instant' });
+    if (t < 1) frame = requestAnimationFrame(tick); else stop();
+  };
+  frame = requestAnimationFrame(tick);
+  for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, stop, { passive: true });
+  return stop;
+}
+
 export default function Projects() {
   const [open, setOpen] = useState(-1);
+  const stop = useRef(() => {});
+  const go = (i: number, move: boolean) => {
+    document.querySelector('video')?.pause();
+    stop.current();
+    const name = slug(projects[i].name), next = open === i ? -1 : i;
+    setOpen(next);
+    history.replaceState(null, '', next < 0 ? location.pathname : `#${name}`);
+    if (move) stop.current = glide(document.getElementById(name)!);
+  };
   // A link such as /projects#kosovo-tenders opens that project.
   useEffect(() => {
     const show = () => {
@@ -79,12 +105,12 @@ export default function Projects() {
           {projects.map(({ name, kind, about, how, icon, Graph, ...p }, i) => p.type === type && (
             <section key={name} id={slug(name)} className={`item${icon ? ' lead' : ''}${open === i ? ' open' : ''}`}>
               <h3>
-                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => { document.querySelector('video')?.pause(); setOpen(open === i ? -1 : i); history.replaceState(null, '', open === i ? location.pathname : `#${slug(name)}`); }}>
+                <button type="button" aria-expanded={open === i} aria-controls={`p${i}`} onClick={() => go(i, open !== i)}>
                   {icon}<b>{name}</b><span>{kind}</span>
                   <svg className="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
                 </button>
               </h3>
-              <div className="roll" id={`p${i}`}><div>{about && <p className="about">{about}</p>}{how && <p className="how">{how}</p>}<Graph /></div></div>
+              <div className="roll" id={`p${i}`}><div>{about && <p className="about">{about}</p>}{how && <p className="how">{how}</p>}<Graph /><button type="button" className="close" onClick={() => { go(i, true); document.querySelector<HTMLElement>(`#${slug(name)} button`)?.focus({ preventScroll: true }); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>Close</button></div></div>
             </section>
           ))}
         </div>

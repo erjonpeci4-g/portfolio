@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import Link from 'next/link';
 import Preview from '@/components/Preview';
 
@@ -30,7 +31,7 @@ export default function Page() {
   return (
     <main>
       <header>
-        <img src="/erjon.jpg" alt="Erjon Peci" width={104} height={104} />
+        <ViewTransition name="photo" share="photo" default="none"><img src="/erjon.jpg" alt="Erjon Peci" width={120} height={120} /></ViewTransition>
         <h1>Erjon Peci</h1>
         <p className="role">AI Engineer, MSc in AI &amp; Data Science</p>
         <p>I build AI Agents, LLM products, and machine learning models.</p>
