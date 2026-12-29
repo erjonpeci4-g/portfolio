@@ -95,3 +95,50 @@ export const TagIcon = () => (
     <path fill="#241f2b" d="M25 27h2v12h-2zM29 27h4v12h-4zM35 27h1.500v12H35zM39 27h3v12h-3zM44 27h1.500v12H44zM48 27h4v12h-4zM54 27h2v12h-2z" />
   </svg>
 );
+
+/** A copper wafer with the few chips that work. */
+export const WaferIcon = () => (
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="32" fill="#d28d5f" /><circle cx="32" cy="32" r="28" fill="#26150f" />
+    {[[24, 12], [34, 12], [14, 22], [24, 22], [34, 22], [44, 22], [14, 32], [24, 32], [34, 32], [44, 32], [24, 42], [34, 42]].map(([x, y], i) => <path key={i} fill={[1, 3, 8].includes(i) ? '#5fd0b3' : '#8b6350'} d={`M${x - 2} ${y - 1}h8v8h-8z`} />)}
+  </svg>
+);
+
+/** The step bracket, hottest where it bends. */
+export const BracketIcon = () => (
+  <svg viewBox="0 0 64 60" aria-hidden="true">
+    <path fill="#2437b4" d="M0 43l14-7 17 8v9l-14 7-17-9z" /><path fill="#5466dc" d="M31 44l13-7v9l-13 7z" /><path fill="#ffb52e" d="M25 13l19 8v24l-19-8z" /><path fill="#e2402b" d="M25 13l19 8v6l-19-8z" />
+    <path fill="#c5cbe6" d="M25 10l17-9 22 9-19 10z" /><path fill="#8f99cc" d="M25 10l20 10v5L25 15zM45 20l19-10v5L45 25z" />
+  </svg>
+);
+
+/** The drawing sign for a resistor, between two gold pads. */
+export const PadIcon = () => (
+  <svg viewBox="0 0 64 40" aria-hidden="true">
+    <path fill="none" stroke="#111" strokeWidth="3.5" strokeLinejoin="round" d="M12 20h6l3.500-10 6 20 6-20 6 20 6-20 3.500 10h3" />
+    <circle cx="8" cy="20" r="5.500" fill="#fff" stroke="#e0a52f" strokeWidth="5" /><circle cx="56" cy="20" r="5.500" fill="#fff" stroke="#e0a52f" strokeWidth="5" />
+  </svg>
+);
+
+/** A battery seen as its stack of plates. */
+export const PlatesIcon = () => (
+  <svg viewBox="0 0 64 62" aria-hidden="true">
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} fill={i < 3 ? '#4fc3ab' : '#0f1c19'} d={`M2 ${12 + i * 7}h44l14-10v5L46 ${17 + i * 7}H2z`.replace('l14-10v5L', `L60 ${2 + i * 7}v5L`)} />)}
+  </svg>
+);
+
+/** Atoms under a press. */
+export const PressIcon = () => (
+  <svg viewBox="0 0 64 66" aria-hidden="true">
+    <path fill="#240c36" d="M25 0h14v14h19v7H6v-7h19zM2 60h60v6H2z" />
+    {[[14, 51], [32, 51], [50, 51], [23, 36], [41, 36]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="9" fill={i === 1 || i === 3 ? '#54445f' : '#b9a0de'} />)}
+  </svg>
+);
+
+/** Smoke bending around a warm wedge. */
+export const SmokeIcon = () => (
+  <svg viewBox="0 0 64 48" aria-hidden="true">
+    <path fill="#33311d" d="M0 0h64v48H0z" /><path fill="#ff9a2e" d="M18 24l18-12v24z" />
+    <path fill="none" stroke="#f6f5ec" strokeWidth="2.500" strokeLinecap="round" d="M4 20c14 0 16-14 34-14 10 0 14 3 22 4M4 28c14 0 16 14 34 14 10 0 14-3 22-4M44 20c6 0 10 1 16 1M44 28c6 0 10-1 16-1" />
+  </svg>
+);

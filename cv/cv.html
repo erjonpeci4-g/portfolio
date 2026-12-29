@@ -5,36 +5,35 @@
 <style>
 @font-face{font-family:'Inter Tight';font-weight:400;src:url(InterTight-400.ttf)}
 @font-face{font-family:'Inter Tight';font-weight:600;src:url(InterTight-600.ttf)}
-@page{size:A4;margin:0}
+@page{size:A4;margin:12mm 16mm 11mm}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:210mm;padding:8.5mm 16mm 0;color:#111;font:400 8.8pt/1.3 'Inter Tight',sans-serif;font-variant-ligatures:none}
+body{color:#111;font:400 9pt/1.34 'Inter Tight',sans-serif;font-variant-ligatures:none}
 a{color:inherit;text-decoration:none}
-h1{font-size:27pt;line-height:1.05;font-weight:600;letter-spacing:-.025em}
-h2{margin:7.5pt 0 2.5pt;font-size:12.5pt;line-height:1.2;font-weight:600;letter-spacing:-.015em}
-h3,b,dt{font-size:inherit;font-weight:600}
+h1{font-size:28pt;line-height:1.05;font-weight:600;letter-spacing:-.025em}
+h2{margin:11pt 0 4pt;font-size:13.5pt;line-height:1.2;font-weight:600;letter-spacing:-.015em;break-after:avoid}
+h3,h4,dt{font-size:inherit;font-weight:600}
 .soft,time{color:#62656b}
 .role{margin:4pt 0 2pt;color:#c2410c;font-size:11pt;font-weight:600}
 .contact a{color:#2463eb}
 .contact svg{width:9.5pt;height:9.5pt;margin-right:3.5pt;vertical-align:-1.4pt}
-.contact span+span{margin-left:14pt}
-.intro{margin-top:7pt;font-size:9.8pt}
-dl{display:grid;grid-template-columns:33mm 1fr;row-gap:1.1pt}
-.row{display:flex;justify-content:space-between;gap:10mm}
-.row+.row{margin-top:2.5pt}
-p+.row{margin-top:5pt}
-h3 span{margin-left:5pt;font-weight:400;color:#62656b}
-li{list-style:none}
-li+li{margin-top:2.4pt}
-li a{color:#2463eb}
-.kind{margin:4pt 0 2pt;color:#c2410c;font-size:9.8pt}
-h2+.kind{margin-top:0}
-.more{margin-top:5pt}
-.more a{color:#2463eb}
-.intro,.row+p,li{text-align:justify}
+.contact span+span{margin-left:11pt}
+.intro{margin-top:8pt;font-size:10pt}
+dl{font-size:9.4pt;display:grid;grid-template-columns:33mm 1fr;row-gap:1.6pt;break-inside:avoid}
+.row{display:flex;justify-content:space-between;gap:10mm;break-inside:avoid}
+.row+.row{margin-top:3pt}
+p+.row{margin-top:6pt}
+h3 span,h4 span{margin-left:5pt;font-weight:400;color:#62656b}
+li{list-style:none;break-inside:avoid}
+li+li{margin-top:4pt}
+h4{font-size:9.4pt}
+h4 a{color:#2463eb}
+.kind{margin:8pt 0 3pt;color:#c2410c;font-size:10.4pt;break-after:avoid}
+h2+section .kind{margin-top:0}
+.intro,.row+p,li p{text-align:justify}
 </style>
 <h1>Erjon Peci</h1>
 <p class="role">AI Engineer, MSc in AI &amp; Data Science, University of York</p>
-<p class="contact soft"><span><a href="mailto:erjonpeci4@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#2463eb" stroke-width="2.2" stroke-linejoin="round"><path d="M2 4.5h20v15H2zM2 6l10 8 10-8"/></svg>erjonpeci4@gmail.com</a></span> <span><a href="https://erjon.me"><svg viewBox="4 2 26 28"><path d="M24 6H8v20h16M8 16h13" fill="none" stroke="#2463eb" stroke-width="4" stroke-linejoin="round"/><g fill="#2463eb"><circle cx="25" cy="6" r="4"/><circle cx="22" cy="16" r="4"/><circle cx="25" cy="26" r="4"/></g></svg>erjon.me</a></span> <span><a href="https://www.linkedin.com/in/erjon-peci-001248229/"><svg viewBox="0 0 24 24" fill="#2463eb"><path fill-rule="evenodd" d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zM3.6 9v11.4h3.5V9zM5.35 3.3a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1zM9.3 9v11.4h3.55v-5.65c0-1.5.3-2.95 2.15-2.95 1.8 0 1.85 1.7 1.85 3.05v5.55h3.55v-6.25c0-3.1-.65-5.45-4.25-5.45-1.75 0-2.9.95-3.4 1.85h-.05V9z"/></svg>linkedin.com/in/erjon-peci-001248229</a></span></p>
+<p class="contact soft"><span><a href="mailto:erjonpeci4@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#2463eb" stroke-width="2.2" stroke-linejoin="round"><path d="M2 4.5h20v15H2zM2 6l10 8 10-8"/></svg>erjonpeci4@gmail.com</a></span> <span><a href="https://erjon.me"><svg viewBox="4 2 26 28"><path d="M24 6H8v20h16M8 16h13" fill="none" stroke="#2463eb" stroke-width="4" stroke-linejoin="round"/><g fill="#2463eb"><circle cx="25" cy="6" r="4"/><circle cx="22" cy="16" r="4"/><circle cx="25" cy="26" r="4"/></g></svg>erjon.me</a></span> <span><a href="https://www.linkedin.com/in/erjon-peci-001248229/"><svg viewBox="0 0 24 24" fill="#2463eb"><path fill-rule="evenodd" d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zM3.6 9v11.4h3.5V9zM5.35 3.3a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1zM9.3 9v11.4h3.55v-5.65c0-1.5.3-2.95 2.15-2.95 1.8 0 1.85 1.7 1.85 3.05v5.55h3.55v-6.25c0-3.1-.65-5.45-4.25-5.45-1.75 0-2.9.95-3.4 1.85h-.05V9z"/></svg>linkedin.com/in/erjon-peci-001248229</a></span> <span><a href="https://github.com/erjonpeci4-g"><svg viewBox="0 0 24 24" fill="#2463eb"><path fill-rule="evenodd" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/erjonpeci4-g</a></span></p>
 <p class="intro">I'm an AI Engineer, I hold an MSc in AI and Data Science from the University of York, and I love turning ideas into real tools that people actually use.</p>
 
 <h2>Experience</h2>
@@ -42,27 +41,55 @@ h2+.kind{margin-top:0}
 <p>I build AI products end to end: voice agents, RAG assistants, fine-tuned language and speech models, and the data pipelines behind them.</p>
 <div class="row"><h3>Software Engineer <span>SPINP, Full-time, On-site, Pristina</span></h3><time>Sep 2024 to Feb 2025</time></div>
 <p>Built and maintained backend logic and data-handling features using C# and SQL.</p>
+<div class="row"><h3>Information Technology Analyst <span>Devolli Corporation</span></h3><time>Apr to Sep 2024</time></div>
+
+<h2>Education</h2>
+<div class="row"><h3>MSc, AI &amp; Data Science <span>University of York</span></h3><time>Oct 2025 to Oct 2026</time></div>
+<div class="row"><h3>Bachelor's Degree, Information Systems <span>UBT, University for Business and Technology</span></h3><time>Oct 2021 to Sep 2024</time></div>
 
 <h2>Projects</h2>
+<section>
 <h3 class="kind">AI engineering</h3>
 <ul>
-<li><b><a href="https://erjon.me/contract-reader">Contract Reader</a> (Fine-Tuning, Inference):</b> Fine-tuned Qwen3-1.7B with LoRA to find risky clauses in contracts, raising recall from 69% to 88% on 100 unseen contracts. Wrote my own PyTorch inference engine, 1.8× as fast as Ollama.</li>
-<li><b><a href="https://erjon.me/ask-your-shop">Ask Your Shop</a> (Text-to-SQL, Reinforcement Learning):</b> Trained Qwen3-1.7B to answer sales questions by writing SQL, with my own supervised and GRPO training code. Correct answers rose from 17% to 56% on 980 unseen questions.</li>
-<li><b><a href="https://erjon.me/front-desk">Front Desk</a> (Voice AI):</b> Receptionist that books, moves and cancels appointments by voice and can be interrupted. 90% of 120 simulated calls ended with the right booking, with a median reply time of 0.84 s, all on one laptop.</li>
-<li><b><a href="https://erjon.me/support-desk">Support Desk</a> (LLM Routing, MLOps):</b> Customer support with a trained router between a 2B and a 4B model, using 37% less GPU time at equal quality on 523 questions. Deployed on a local Kubernetes cluster with autoscaling and automatic rollback.</li>
-<li><b><a href="https://erjon.me/albanian-subtitles">Albanian Subtitles</a> (Speech Recognition):</b> Fine-tuned Whisper large-v3 with LoRA on 61 hours of Albanian speech. Word error rate fell from 42% to 12% on Kosovo parliament speeches, against 23% for the best open model I found.</li>
-<li><b><a href="https://erjon.me/kosovo-tenders">Kosovo Tenders</a> (RAG, NLP):</b> Assistant that finds public tenders and answers questions in English and Albanian, citing the official notice. 99% correct on 100 questions. My own classifier beat a 4B LLM 66% to 48% on 500 tenders.</li>
-<li><b><a href="https://erjon.me/meeting-to-tickets">Meeting to Tickets</a> (AI Agents):</b> LangGraph agent with its own MCP server that turns meetings into tickets a person approves. Found 88% of the tasks and 92% of the duplicates in 30 unseen test meetings.</li>
+<li><h4><a href="https://erjon.me/kosovo-tenders">Kosovo Tenders</a> <span>RAG, Hybrid Search, Reranking, NLP</span></h4><p>Assistant that finds public tenders and answers questions in English and Albanian, citing the official notice. 99% correct on 100 questions. My own classifier beat a 4B LLM 66% to 48% on 500 tenders.</p></li>
+<li><h4><a href="https://erjon.me/meeting-to-tickets">Meeting to Tickets</a> <span>AI Agents, LangGraph, MCP</span></h4><p>Agent with its own MCP server that turns meetings into tickets a person approves. Found 88% of the tasks and 92% of the duplicates in 30 unseen test meetings.</p></li>
+<li><h4><a href="https://erjon.me/front-desk">Front Desk</a> <span>Voice AI, Speech Recognition, Tool Calling</span></h4><p>Receptionist that books, moves and cancels appointments by voice and can be interrupted. 90% of 120 simulated calls ended with the right booking, with a median reply time of 0.84 s, all on one laptop.</p></li>
 </ul>
+</section>
+<section>
+<h3 class="kind">Machine learning engineering</h3>
+<ul>
+<li><h4><a href="https://erjon.me/contract-reader">Contract Reader</a> <span>LoRA Fine-Tuning, PyTorch, Inference</span></h4><p>Fine-tuned Qwen3-1.7B to find risky clauses in contracts, raising recall from 69% to 88% on 100 unseen contracts. Wrote my own PyTorch inference engine, 1.8× as fast as Ollama.</p></li>
+<li><h4><a href="https://erjon.me/ask-your-shop">Ask Your Shop</a> <span>Text-to-SQL, Reinforcement Learning (GRPO)</span></h4><p>Trained Qwen3-1.7B to answer sales questions by writing SQL, with my own supervised and GRPO training code. Correct answers rose from 17% to 56% on 980 unseen questions.</p></li>
+<li><h4><a href="https://erjon.me/albanian-subtitles">Albanian Subtitles</a> <span>Speech Recognition, Whisper, LoRA</span></h4><p>Fine-tuned Whisper large-v3 on 61 hours of Albanian speech. Word error rate fell from 42% to 12% on Kosovo parliament speeches, against 23% for the best open model I found.</p></li>
+<li><h4><a href="https://erjon.me/support-desk">Support Desk</a> <span>LLM Routing, MLOps, Kubernetes</span></h4><p>Customer support with a trained router between a 2B and a 4B model, using 37% less GPU time at equal quality on 523 questions. Deployed on a local Kubernetes cluster with autoscaling and automatic rollback.</p></li>
+<li><h4><a href="https://erjon.me/fast-physics">Fast Physics</a> <span>JAX, Neural Networks, OpenFOAM, Uncertainty</span></h4><p>Neural network that estimates how air and heat move around a part, with 0.85% average wind error on 157 unseen cases. On hard shapes it flagged all 26 of its bad answers, and 26 of 46 good ones.</p></li>
+<li><h4><a href="https://erjon.me/battery-life">Battery Life</a> <span>LightGBM, scikit-learn, PyBaMM</span></h4><p>Forecasts how long a battery lasts from how it is charged. 32% average error on 59 unseen batteries, against 46% for a straight line. Showed that a careless test would have reported 16% instead of 30%.</p></li>
+<li><h4><a href="https://erjon.me/material-finder">Material Finder</a> <span>Graph Neural Networks, PyTorch, Quantum ESPRESSO</span></h4><p>Graph network that finds metal mixes that are hard to squeeze, with 3.9% typical error against 6.3% for a simpler model. 9 of its 10 picks were confirmed by quantum physics calculations.</p></li>
+<li><h4><a href="https://erjon.me/circuit-builder">Circuit Builder</a> <span>LLMs, Optimization, ngspice, KiCad</span></h4><p>Turns a request into a tested circuit board by combining an LLM with numerical search. 41% of requests ended in a working simulated design, against 4% for the LLM alone.</p></li>
+<li><h4><a href="https://erjon.me/part-maker">Part Maker</a> <span>LLM Code Generation, CadQuery, CalculiX</span></h4><p>LLM that designs 3D parts and corrects them from strength simulations. 4 of 40 unseen requests passed every check, none on the first try. The checks caught all 481 parts I made wrong on purpose.</p></li>
+<li><h4><a href="https://erjon.me/chip-exam">Chip Exam</a> <span>LLM Benchmarking, Verilog, Formal Checks</span></h4><p>Benchmark of five small LLMs on designing chips, which caught all 991 bugs I planted. The best model went from 5% to 16% working designs when told its mistakes, against 10% when it only tried again.</p></li>
+</ul>
+</section>
+<section>
 <h3 class="kind">Data engineering</h3>
 <ul>
-<li><b><a href="https://erjon.me/eu-buyers">EU Buyers</a> (Dagster, dbt, DuckDB):</b> Joined 2.7M EU award notices to rank which public buyers hire from abroad.</li>
-<li><b><a href="https://erjon.me/same-product">Same Product</a> (Iceberg, Embeddings):</b> Read 197M shop prices from 39 chains in 18 minutes and matched them across 3 countries.</li>
-<li><b><a href="https://erjon.me/coal-and-smog">Coal and Smog</a> (Prefect, Delta Lake):</b> Tested 3.4M hourly air readings against coal power output, weather and season.</li>
-<li><b><a href="https://erjon.me/import-gap">Import Gap</a> (Airflow, Postgres, dbt):</b> Kosovo’s trade data with automatic checks that caught an €11 billion official error.</li>
-<li><b><a href="https://erjon.me/border-wait">Border Wait</a> (Python, SQL):</b> Recovered 15,446 official border waiting times, nearly all from web archives.</li>
+<li><h4><a href="https://erjon.me/eu-buyers">EU Buyers</a> <span>Dagster, dbt, DuckDB, Parquet</span></h4><p>Joined 2.7M EU award notices on one laptop to rank which public buyers hire from abroad. 36% of tenders from the top-ranked buyers went abroad the year after, against 3.5% for the biggest buyers.</p></li>
+<li><h4><a href="https://erjon.me/same-product">Same Product</a> <span>Apache Iceberg, DuckDB, Embeddings, LightGBM</span></h4><p>Read 197M shop prices from 39 chains in 18 minutes and matched the same products across 3 countries.</p></li>
+<li><h4><a href="https://erjon.me/coal-and-smog">Coal and Smog</a> <span>Prefect, Polars, Delta Lake</span></h4><p>Tested 3.4M hourly air readings against coal power output, weather and season. My tests caught 5 stations with a wrong location and two clock errors in the official data.</p></li>
+<li><h4><a href="https://erjon.me/import-gap">Import Gap</a> <span>Airflow, Postgres, dbt, Docker</span></h4><p>Kosovo’s trade data with automatic checks that caught an €11 billion official error. 99.8% of 17,638 yearly figures agree with Eurostat within 1%.</p></li>
+<li><h4><a href="https://erjon.me/border-wait">Border Wait</a> <span>Python, SQL, DuckDB, GitHub Actions</span></h4><p>Recovered 15,446 official border waiting times, nearly all from web archives, and shows the usual wait for each crossing and time.</p></li>
 </ul>
-<p class="more">See <a href="https://erjon.me/projects">erjon.me/projects</a> for my other work in computer vision, deep learning and big data, and my MSc dissertation.</p>
+</section>
+<section>
+<h3 class="kind">Data science and deep learning</h3>
+<ul>
+<li><h4><a href="https://erjon.me/home-energy-patterns">Home Energy Patterns</a> <span>MSc Dissertation, Clustering, Time Series</span></h4><p>Grouped 5,526 London homes by the time of day they use electricity, comparing four algorithms.</p></li>
+<li><h4><a href="https://erjon.me/scene-classifier">Scene Classifier</a> <span>Computer Vision, EfficientNet, PyTorch</span></h4><p>Retrained EfficientNet-B2 on 14,000 photos to tell where a photo was taken, in a team of three.</p></li>
+<li><h4><a href="https://erjon.me/credit-default-model">Credit Default Model</a> <span>Neural Networks, PyTorch</span></h4><p>Predicts missed card payments from 30,000 customers, in a team of three. The final network is 50 times smaller than the first.</p></li>
+<li><h4><a href="https://erjon.me/retail-recommender">Retail Recommender</a> <span>PySpark, FP-Growth</span></h4><p>Found what people buy together in a million rows of shop sales.</p></li>
+</ul>
+</section>
 
 <h2>Technical skills</h2>
 <dl>
@@ -77,10 +104,6 @@ h2+.kind{margin-top:0}
 <dt>Security</dt><dd>Multi-Tenant Architecture, RBAC, Row-Level Security, MFA, OTP</dd>
 <dt>AI Coding Tools</dt><dd>Claude Code, Cursor, OpenAI Codex</dd>
 </dl>
-
-<h2>Education</h2>
-<div class="row"><h3>MSc, AI &amp; Data Science <span>University of York</span></h3><time>Oct 2025 to Oct 2026</time></div>
-<div class="row"><h3>Bachelor's Degree, Information Systems <span>UBT, University for Business and Technology</span></h3><time>Oct 2021 to Sep 2024</time></div>
 
 <h2>Certifications</h2>
 <div class="row"><h3>Data Science <span>Jungle Kosova, EXIN-accredited</span></h3><time>Jan to Jul 2025</time></div>

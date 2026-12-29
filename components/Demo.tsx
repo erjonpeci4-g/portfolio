@@ -7,7 +7,7 @@ export function useSeen<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    const look = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); look.disconnect(); } }, { threshold: 0.4 });
+    const look = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); look.disconnect(); } }, { threshold: 0.4 });
     if (ref.current) look.observe(ref.current);
     return () => look.disconnect();
   }, []);

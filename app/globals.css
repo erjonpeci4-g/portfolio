@@ -44,6 +44,7 @@ header p{max-width:34em;font-size:19px}
 .cv{max-width:940px;padding-top:32px}
 .cvbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .cv .sheet{border:1px solid #d5d7dc;border-radius:6px;overflow:hidden}
+.cv .sheet+.sheet{margin-top:16px}
 .pages img{display:block;width:100%;height:auto;margin-bottom:8px;background:#fff}
 html:has(dialog[open]){overflow:hidden}
 video{display:block;width:100%;height:auto;border-radius:8px;background:#111}
@@ -95,6 +96,8 @@ a{color:inherit;text-underline-offset:3px}
 .cut .roll,.cut .roll>div{transition:none}
 @keyframes show{from{opacity:0}}
 .about{max-width:36em;font-size:19px}
+.skills{max-width:46em;margin-bottom:20px;font-size:15px;color:var(--soft);text-wrap:pretty}
+.skills b{margin-right:6px;color:#111;font-weight:600}
 .how{max-width:40em;margin-top:12px;color:var(--soft);text-wrap:pretty}
 .graph{padding:32px 0 52px}
 
@@ -452,6 +455,123 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .unit button:first-child{border-radius:4px 0 0 4px}
 .unit button:last-child{border-left:0;border-radius:0 4px 4px 0}
 
+/* Chip Exam: a copper field and one round wafer, where every square is one answer. */
+.fab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;padding:32px;background:#d28d5f;color:#26150f}
+.wafer{display:flex;flex-direction:column;justify-content:center;width:440px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a4130,#26150f 75%)}
+.wafer div{display:flex;justify-content:center}
+.wafer button{width:29px;height:32px;margin:1.5px;padding:0;border:0;color:#26150f;font:700 16px/1 var(--text),sans-serif;cursor:pointer;transition:background .4s}
+.wafer button:hover{filter:brightness(1.12)}
+.wafer button[aria-pressed=true]{outline:3px solid #fff;outline-offset:0;z-index:1}
+.fab .y{background:#5fd0b3}.fab .x{background:#ff6b74}.fab .n{background:#a39a93}.fab .u{background:#dcd3cb}
+.when{display:flex}
+.when button{flex:1;padding:9px 12px;border:2px solid #26150f;background:none;color:#26150f;font:600 16px/1.4 var(--text),sans-serif;cursor:pointer}
+.when button+button{border-left:0}
+.when button[aria-pressed=true]{background:#26150f;color:#fff}
+.yield>p{margin:18px 0 12px;font-size:19px}
+.yield strong{margin-right:4px;font-size:58px;line-height:1;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.yield li{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-size:16px}
+.yield li i{width:20px;height:20px;font:700 14px/20px var(--text),sans-serif;text-align:center}
+.die{height:138px;margin-top:20px;padding-top:14px;border-top:2px solid #26150f}
+.die ol{margin:2px 0 0;padding:0;list-style:none}
+.die li{display:block;margin:0}
+
+/* Part Maker: machinist's marking blue. The tries are punch marks on one scribed line. */
+.marking{padding:32px 0 26px;background:#2437b4;color:#fff}
+.marking>p,.punch{padding:0 36px}
+.wish{max-width:25em;font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.piece{position:relative;max-width:640px;margin:0 auto;aspect-ratio:1.46}
+.piece img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+.piece .on{opacity:1}
+.found{min-height:80px;font-size:18px}
+.found b{display:block;font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.03em}
+.punch{display:flex;margin-top:18px;background:linear-gradient(#fff 0 0) 0 13px/100% 1.5px no-repeat}
+.punch button{width:112px;padding:32px 0 0;border:0;background:radial-gradient(circle,#fff 0 4px,#2437b4 4.5px 11px,#fff 11.5px 13px,#0000 13.5px) 0 0/28px 28px no-repeat;color:#fff;font:500 16px/1.4 var(--text),sans-serif;text-align:left;cursor:pointer}
+.punch button:hover{text-decoration:underline;text-underline-offset:3px}
+.punch button[aria-pressed=true]{background-image:radial-gradient(circle,#2437b4 0 4px,#fff 4.5px 13px,#0000 13.5px);font-weight:700}
+.punch button:focus-visible,.press button:focus-visible{outline-color:currentColor}
+
+/* Circuit Builder: a bare white board with gold holes in its corners. */
+.pcb{padding:44px 44px 30px;border:1px solid #cfd0c8;border-radius:16px;background:radial-gradient(circle at 22px 22px,#fff 0 5px,#e6b34a 5.5px 11px,#0000 11.5px),radial-gradient(circle at calc(100% - 22px) 22px,#fff 0 5px,#e6b34a 5.5px 11px,#0000 11.5px),radial-gradient(circle at 22px calc(100% - 22px),#fff 0 5px,#e6b34a 5.5px 11px,#0000 11.5px),radial-gradient(circle at calc(100% - 22px) calc(100% - 22px),#fff 0 5px,#e6b34a 5.5px 11px,#0000 11.5px),#fcfcfa}
+.jobs{display:flex;flex-wrap:wrap;gap:4px 26px}
+.jobs button{padding:6px 0;border:0;border-bottom:2px solid #0000;background:none;color:var(--soft);font:500 18px/1.4 var(--text),sans-serif;cursor:pointer}
+.jobs button:hover{color:#111}
+.jobs button[aria-pressed=true]{border-color:#111;color:#111}
+.sheets{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:center;margin:22px 0 16px}
+.sheets svg{display:block;width:100%;height:auto}
+.sheets text{fill:var(--soft);font:500 14px var(--text),sans-serif}
+.trace{stroke-dasharray:1;animation:trace 1s cubic-bezier(.4,0,.3,1) both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.made{text-align:center;font-size:15px;color:var(--soft)}
+.made img{display:block;width:100%;height:auto;margin-bottom:8px;mix-blend-mode:multiply;animation:rise .5s .5s both}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-top:16px;border-top:1px solid #111}
+.verdict div{display:flex;gap:18px}
+.verdict button{display:flex;align-items:center;gap:9px;padding:6px 0;border:0;background:none;color:var(--soft);font:500 16px/1.4 var(--text),sans-serif;cursor:pointer}
+.verdict button:hover,.verdict button[aria-pressed=true]{color:#111}
+.verdict button[aria-pressed=true]{font-weight:700}
+.verdict button i{width:26px;border-top:3.5px solid #111}
+.verdict button .dash{border-top:3px dashed #c23b22}
+.verdict p{flex:1 1 300px}
+.verdict p b{margin-right:6px;font-size:21px}
+.pcb .legend{display:flex;align-items:center;gap:9px;margin-top:12px}
+.pcb .legend i{width:26px;height:12px;background:#f2d79c}
+
+/* Battery Life: a battery is a stack of thin plates, one for every 20 charges. */
+.lasts{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;height:560px;padding:36px 36px 0;background:#4fc3ab;color:#0f1c19;overflow:hidden}
+.habits label{display:block;margin-bottom:26px}
+.habits label span,.habits label b{display:block}
+.habits label b{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.habits input{appearance:none;width:100%;height:30px;margin:4px 0 0;background:linear-gradient(#0f1c19 0 0) 50%/100% 5px no-repeat;cursor:pointer}
+.habits input::-webkit-slider-thumb{appearance:none;width:20px;height:28px;border:4px solid #4fc3ab;border-radius:8px;outline:3px solid #0f1c19;background:#0f1c19}
+.habits input::-moz-range-thumb{width:12px;height:20px;border:4px solid #4fc3ab;border-radius:8px;outline:3px solid #0f1c19;background:#0f1c19}
+.habits li{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:16px}
+.habits li i{width:28px;height:10px;border-radius:3px;background:#fff}
+.habits li .sure{background:#0f1c19}
+.habits small{display:block;margin-top:18px;font-size:15px}
+.habits>p{margin-top:12px;font-size:16px;font-weight:600}
+.piles{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;border-bottom:12px solid #0f1c19}
+.pile p{margin-bottom:12px}
+.pile p>*{display:block}
+.pile strong{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pile i{display:block;border-radius:3px;background:repeating-linear-gradient(0deg,#fff 0 2.6px,#a5dccf 2.6px 3.6px);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.pile .sure{background:repeating-linear-gradient(0deg,#0f1c19 0 2.6px,#3f7d70 2.6px 3.6px)}
+
+/* Material Finder: ten pistons press the ten picks with the same force. */
+.press{background:#b9a0de;color:#240c36}
+.wants{display:flex;flex-wrap:wrap;gap:4px 28px;padding:22px 28px 16px}
+.wants button{padding:4px 0;border:0;border-bottom:5px solid #0000;background:none;color:#240c36;font:600 19px/1.4 var(--text),sans-serif;cursor:pointer}
+.wants button:hover,.wants button[aria-pressed=true]{border-color:#240c36}
+.rams{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:16px solid #240c36}
+.rams button{padding:0 0 12px;border:0;background:none;color:#240c36;font:500 13px/1.4 var(--text),sans-serif;cursor:pointer}
+.rams button:hover{background:#c7b2e6}
+.rams button[aria-pressed=true]{background:#d6c7ef}
+.ram{position:relative;display:block;height:170px;margin-bottom:10px;border-bottom:8px solid #240c36;container-type:inline-size}
+.ram canvas{position:absolute;left:4cqw;bottom:0;width:92cqw;height:92cqw;transform:scale(var(--k));transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.ram i{position:absolute;inset:0 12cqw 0;transform:translateY(calc(-92cqw*var(--k)));background:linear-gradient(#240c36 0 0) 50% 100%/100% 9px no-repeat,linear-gradient(#240c36 0 0) 50% 0/24% 100% no-repeat;transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.ram{overflow:hidden}
+.rams b{display:block;font-size:17px;font-weight:700}
+.rams small{font-size:13px}
+.press sub{font-size:.65em;line-height:0;vertical-align:-.2em}
+.stiff{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:20px 28px 24px;border-top:1.5px solid #240c36}
+.stiff p{font-size:17px}
+.stiff p:first-child{flex:1 1 330px}
+.stiff button{min-width:108px;padding:10px 22px;border:0;background:#240c36;color:#fff;font:600 17px/1.4 var(--text),sans-serif;cursor:pointer}
+.stiff button:hover{background:#4a2468}
+
+/* Fast Physics: a wind tunnel hall. Smoke shows the air, orange is only heat, blue stripes mean don't trust. */
+.hall{background:#b3ae69;color:#17170f}
+.shapes{display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px 26px}
+.shapes button{display:flex;align-items:center;gap:8px;padding:6px 0;border:0;border-bottom:3px solid #0000;background:none;color:#17170f;font:600 17px/1.4 var(--text),sans-serif;cursor:pointer}
+.shapes button:hover,.shapes button[aria-pressed=true]{border-color:#17170f}
+.shapes svg{width:26px;height:26px;fill:#17170f}
+.duct{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 26px 24px;border:solid #837f45;border-width:7px 0;background:#33311d;color:#fff}
+.duct p{margin-bottom:8px;font-size:16px}
+.duct canvas,.duct .none{display:block;width:100%;height:auto;aspect-ratio:2;outline:1.5px solid #837f45}
+.duct .none{display:grid;place-items:center;margin:0;padding:20px;color:#d9d6b4;text-align:center}
+.dial{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 32px;padding:18px 26px 24px}
+.dial p b{display:block;font-size:26px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.dial .legend{display:flex;align-items:center;gap:9px}
+.dial .legend i{width:32px;height:15px;background:repeating-linear-gradient(135deg,#45d6ff 0 3px,#17170f 3px 8px)}
+
 .lead .roll>div{background:#fff}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
 .figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -497,6 +617,11 @@ mark{margin:0 -1cqw;padding:.5cqw 1cqw;background:linear-gradient(177deg,#0000 6
 .result{padding:0 6px}
 .result:only-child{grid-column:1}
 .book div{height:42px}
+.fab{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px;padding:24px}
+.yield{width:100%;max-width:440px}
+.sheets{grid-template-columns:minmax(0,1fr)}
+.made{max-width:280px;min-height:200px;margin:0 auto}
+.lasts{grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px 24px 0}
 .levers{grid-template-columns:auto minmax(0,1fr)}
 .levers p{grid-column:1/3;justify-content:flex-start}
 }
@@ -561,6 +686,33 @@ li span{grid-column:2;grid-row:2}
 .queue.two{height:22px}
 .levers{gap:16px 20px;padding:18px}
 .levers button{padding:9px 13px}
+.fab{padding:16px 10px 20px}
+.wafer{width:min(100%,340px)}
+.wafer button{width:22px;height:25px;margin:1px;font-size:13px}
+.yield{padding:0 8px}
+.marking{padding:22px 0 18px}
+.marking>p,.punch{padding:0 18px}
+.wish{font-size:20px}
+.piece{margin-top:0}
+.found{min-height:98px;font-size:17px}
+.found b{font-size:28px}
+.punch button{width:25%}
+.pcb{padding:42px 16px 40px}
+.sheets text{font-size:21px}
+.verdict p{min-height:76px}
+.lasts{grid-template-columns:minmax(0,1fr);gap:10px;height:850px;padding:22px 18px 0}
+.habits label{margin-bottom:14px}
+.piles{gap:16px}
+.wants{padding:16px 16px 12px;gap:2px 20px}
+.wants button{font-size:17px}
+.rams{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ram{height:112px}
+.rams button:nth-child(n+6) .ram{border-top:10px solid #240c36;height:122px}
+.stiff{padding:16px}
+.shapes{padding:12px 16px;gap:2px 18px}
+.duct{grid-template-columns:minmax(0,1fr);padding:14px 16px 18px}
+.dial{padding:16px}
+.dial p b{font-size:22px}
 .aisle{padding:18px 14px}
 .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
 .tag{height:112px;padding:10px}
