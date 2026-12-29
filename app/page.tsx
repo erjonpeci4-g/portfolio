@@ -2,6 +2,7 @@ import { ViewTransition } from 'react';
 import Link from 'next/link';
 import CvSheet from '@/components/CvSheet';
 import Preview from '@/components/Preview';
+import Tree from '@/components/Tree';
 
 type Item = { logo: string; title: string; place: string; link?: string; when: string; text?: string };
 
@@ -44,6 +45,7 @@ export default function Page() {
       </header>
       <section><h2>Experience</h2><List items={jobs} /></section>
       <section><h2>Education</h2><List items={schools} /></section>
+      <Tree />
     </main>
   );
 }

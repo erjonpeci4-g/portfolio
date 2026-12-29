@@ -142,3 +142,46 @@ export const SmokeIcon = () => (
     <path fill="none" stroke="#f6f5ec" strokeWidth="2.500" strokeLinecap="round" d="M4 20c14 0 16-14 34-14 10 0 14 3 22 4M4 28c14 0 16 14 34 14 10 0 14-3 22-4M44 20c6 0 10 1 16 1M44 28c6 0 10-1 16-1" />
   </svg>
 );
+
+/** A printed photo of a glacier. */
+export const PhotoIcon = () => (
+  <svg viewBox="0 0 60 66" aria-hidden="true">
+    <g transform="rotate(5 30 33)">
+      <path fill="#fff" stroke="#c9ced6" d="M5 4h50v58H5z" />
+      <path fill="#8ec5ea" d="M9 8h42v40H9z" />
+      <path fill="#3f5f7d" d="M9 40l13-20 9 13 7-9 13 17v7H9z" />
+      <path fill="#fff" d="M22 20l6 8.700-4-1-2 4-3-4-3 1zM38 24l5 6.500-4-1-3 2-1.500-3z" />
+    </g>
+  </svg>
+);
+
+/** A bank card with the payment that did not come. */
+export const CardIcon = () => (
+  <svg viewBox="0 0 66 50" aria-hidden="true">
+    <rect width="60" height="40" y="3" rx="5" fill="#2b2f77" />
+    <path fill="#12143f" d="M0 11h60v8H0z" />
+    <path fill="#e8c46a" d="M7 26h10v8H7z" />
+    <path stroke="#fff" strokeWidth="2.500" d="M22 32h16" />
+    <circle cx="54" cy="38" r="11" fill="#e5484d" stroke="#fff" strokeWidth="2" />
+    <path stroke="#fff" strokeWidth="3" strokeLinecap="round" d="M50 34l8 8M58 34l-8 8" />
+  </svg>
+);
+
+/** A full shopping basket. */
+export const BasketIcon = () => (
+  <svg viewBox="0 0 64 60" aria-hidden="true">
+    <circle cx="23" cy="17" r="9" fill="#d9432f" />
+    <path fill="#e9b949" d="M31 6h11v20H31z" />
+    <path fill="#5b8c3a" d="M44 11c7-3 10 2 8 15h-9z" />
+    <path fill="#0f766e" d="M2 24h60v7h-3l-5 27H10L5 31H2z" />
+    <path stroke="#fff" strokeWidth="3" strokeLinecap="round" d="M20 37l2 14M32 37v14M44 37l-2 14" />
+  </svg>
+);
+
+/** A house and the electricity it uses over a day. */
+export const HomeIcon = () => (
+  <svg viewBox="0 0 64 60" aria-hidden="true">
+    <path fill="#f2b705" d="M32 1l31 25h-7v33H8V26H1z" />
+    <path fill="none" stroke="#3a2a00" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" d="M14 46c5 0 5-10 9-10s4 7 9 7 5-19 10-19 4 18 9 20" />
+  </svg>
+);
